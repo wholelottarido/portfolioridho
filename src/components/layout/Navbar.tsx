@@ -67,14 +67,14 @@ export function Navbar() {
   const links = navLinks.map((link) => ({ ...link, current: isCurrent(link.href) }));
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-sm supports-[backdrop-filter]:bg-background/75">
+    <header ref={headerRef} className="sticky top-0 z-50 border-b border-border bg-background">
       <div className="frame frame-ruled flex h-16 items-center justify-between gap-3 px-4 sm:px-8">
         <Link href="/" className="flex items-center gap-2.5 rounded-sm" aria-label={`${personalInfo.name}, home`}>
           <Monogram />
           <span className="hidden text-sm font-medium tracking-tight min-[380px]:inline">{personalInfo.name}</span>
         </Link>
 
-        <div className="flex items-center gap-1" data-nav-capsule>
+        <div className="flex items-center gap-1">
           <nav aria-label="Primary" className="hidden md:block">
             <ul className="flex items-center gap-0.5 text-sm">
               {links.map((link) => (

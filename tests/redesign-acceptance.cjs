@@ -58,10 +58,14 @@ const visibleRows = page => page.locator('#projects li[data-category]:visible').
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.getByRole('radio', { name: 'AI & Automation' }).getAttribute('aria-checked'), 'true');
     assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'AI & Automation');
-    await page.keyboard.press('End');
     assert.equal(await visibleRows(page), 2);
-    await page.keyboard.press('Home');
+    // Arrow keys wrap (WAI-ARIA radio group); Home/End are not provided by UI SDK's segmented control.
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await page.getByRole('radio', { name: 'Design' }).getAttribute('aria-checked'), 'true');
+    await page.keyboard.press('ArrowRight');
     assert.equal(await visibleRows(page), 5);
+    assert.equal(await page.locator('#projects [role="radio"][tabindex="0"]').count(), 1, 'single tab stop');
   });
 
   await check('theme: toggle cycles and persists across reload', async () => {

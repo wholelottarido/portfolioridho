@@ -201,6 +201,15 @@
   display: none;
 }
 
+/* Liquid Glass filter: upstream's unselected label (neutral-500 on a 5% grey track) is ~4.2:1
+   in light mode, under WCAG AA. Override colour only, without editing the vendored file. */
+#projects [data-glass-host] [role="radio"][aria-checked="false"] {
+  color: var(--muted-foreground);
+}
+#projects [data-glass-host] [role="radio"][aria-checked="false"]:hover {
+  color: var(--foreground);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
