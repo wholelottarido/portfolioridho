@@ -154,6 +154,14 @@
     background-position: center, center, center;
   }
 
+  /* Banner artwork: one image per theme, so only the active one downloads. */
+  .hero-art {
+    background: image-set(url("/banner/banner-light-1086.webp") 1x, url("/banner/banner-light-2172.webp") 2x) center / cover no-repeat;
+  }
+  .dark .hero-art {
+    background-image: image-set(url("/banner/banner-dark-1086.webp") 1x, url("/banner/banner-dark-2172.webp") 2x);
+  }
+
   /* Centred section heading, ruled underneath. */
   .section-heading {
     border-bottom: 1px solid var(--border);
@@ -380,8 +388,10 @@
   :is(.tech-cell:nth-child(6n + 1), .tech-cell:nth-child(6n)):is(:hover, :focus-visible) .tech-tip { translate: 0 0; }
 }
 
-/* Click bloom: a soft monochrome gradient that spreads from the pointer on press.
-   Animated with the Web Animations API only (no DOM writes), and skipped by glass snapshots. */
+/* Click bloom: a few faint, shapeless colour blots drift apart from the pointer on press.
+   Colourful at the owner's request (overrides DESIGN.md's monochrome rule for this effect only).
+   Each blot has a fixed colour and shape (nth-child), so a click only starts animations
+   (Web Animations API) and never writes to the DOM; glass snapshots skip the layer. */
 .click-bloom {
   position: fixed;
   inset: 0;
@@ -393,20 +403,24 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 320px;
-  height: 320px;
-  margin: -160px 0 0 -160px;
-  border-radius: 9999px;
+  width: 84px;
+  height: 64px;
+  margin: -32px 0 0 -42px;
   opacity: 0;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--foreground) 22%, transparent) 0%,
-    color-mix(in srgb, var(--foreground) 10%, transparent) 40%,
-    color-mix(in srgb, var(--foreground) 14%, transparent) 62%,
-    transparent 70%
-  );
+  filter: blur(14px);
+  mix-blend-mode: multiply;
   will-change: transform, opacity;
 }
+.dark .click-bloom > span {
+  mix-blend-mode: screen;
+  filter: blur(14px) brightness(1.5) saturate(1.3);
+}
+.click-bloom > span:nth-child(6n + 1) { background: #ff5f8f; border-radius: 62% 38% 54% 46% / 48% 60% 40% 52%; }
+.click-bloom > span:nth-child(6n + 2) { background: #ffb340; border-radius: 40% 60% 35% 65% / 60% 35% 65% 40%; width: 64px; height: 82px; }
+.click-bloom > span:nth-child(6n + 3) { background: #8b7bff; border-radius: 55% 45% 70% 30% / 35% 55% 45% 65%; }
+.click-bloom > span:nth-child(6n + 4) { background: #4cc9f0; border-radius: 30% 70% 45% 55% / 55% 45% 55% 45%; width: 96px; height: 52px; }
+.click-bloom > span:nth-child(6n + 5) { background: #c77dff; border-radius: 68% 32% 40% 60% / 42% 66% 34% 58%; width: 58px; height: 70px; }
+.click-bloom > span:nth-child(6n + 6) { background: #ffd166; border-radius: 45% 55% 60% 40% / 65% 40% 60% 35%; }
 
 @media (prefers-reduced-motion: reduce) {
   *,
