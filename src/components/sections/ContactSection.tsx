@@ -1,14 +1,29 @@
+import { FileText, Github, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
 import { personalInfo, socialLinks } from "@/lib/portfolio-data";
 import { SectionFrame } from "@/components/ui/SectionFrame";
-import { ExternalLink } from "@/components/ui/ExternalLink";
+import { LinkTile } from "@/components/ui/LinkTile";
 
 // Phone and WhatsApp are shown only while `showPublicPhone` is true (pending owner privacy review).
 const showPhone = personalInfo.showPublicPhone && Boolean(personalInfo.phone);
 const whatsappHref = `https://wa.me/62${personalInfo.phone.replace(/^0/, "")}`;
+const icon = { size: 18, strokeWidth: 1.75, "aria-hidden": true } as const;
 
 export function ContactSection() {
   const linkedIn = socialLinks.find((link) => link.label === "LinkedIn");
   const github = socialLinks.find((link) => link.label === "GitHub");
+
+  const tiles = [
+    { href: `mailto:${personalInfo.email}`, icon: <Mail {...icon} />, name: "Email", detail: personalInfo.email },
+    ...(showPhone
+      ? [
+          { href: `tel:${personalInfo.phone}`, icon: <Phone {...icon} />, name: "Phone", detail: personalInfo.phone },
+          { href: whatsappHref, icon: <MessageCircle {...icon} />, name: "WhatsApp", detail: personalInfo.phone }
+        ]
+      : []),
+    ...(linkedIn ? [{ href: linkedIn.href, icon: <Linkedin {...icon} />, name: "LinkedIn", detail: "in/ridhomuhammaddafi" }] : []),
+    ...(github ? [{ href: github.href, icon: <Github {...icon} />, name: "GitHub", detail: "@wholelottarido" }] : []),
+    { href: personalInfo.cvPath, icon: <FileText {...icon} />, name: "Download CV", detail: "PDF", download: true }
+  ];
 
   return (
     <SectionFrame
@@ -16,38 +31,14 @@ export function ContactSection() {
       title="Contact"
       lead="I am open to internship, full-time, freelance, and collaboration opportunities in full-stack development, AI engineering, frontend development, and AI-powered web systems."
     >
-      <dl className="grid gap-x-8 gap-y-3 text-[0.9375rem] sm:grid-cols-[9rem_1fr]">
-        <dt className="meta sm:pt-0.5">Email</dt>
-        <dd>
-          <a href={`mailto:${personalInfo.email}`} className="link">
-            {personalInfo.email}
-          </a>
-        </dd>
-        {showPhone ? (
-          <>
-            <dt className="meta sm:pt-0.5">Phone</dt>
-            <dd className="flex flex-wrap gap-x-4 gap-y-1">
-              <a href={`tel:${personalInfo.phone}`} className="link">
-                {personalInfo.phone}
-              </a>
-              <ExternalLink href={whatsappHref}>WhatsApp</ExternalLink>
-            </dd>
-          </>
-        ) : null}
-        <dt className="meta sm:pt-0.5">Profiles</dt>
-        <dd className="flex flex-wrap gap-x-4 gap-y-1">
-          {linkedIn ? <ExternalLink href={linkedIn.href}>LinkedIn</ExternalLink> : null}
-          {github ? <ExternalLink href={github.href}>GitHub</ExternalLink> : null}
-        </dd>
-        <dt className="meta sm:pt-0.5">Resume</dt>
-        <dd>
-          <a href={personalInfo.cvPath} download className="link">
-            Download CV<span className="sr-only"> (PDF)</span>
-          </a>
-        </dd>
-        <dt className="meta sm:pt-0.5">Location</dt>
-        <dd>{personalInfo.location}</dd>
-      </dl>
+      <ul className="grid sm:grid-cols-2">
+        {tiles.map((tile) => (
+          <li key={tile.name} className="border-b border-divider sm:odd:border-r sm:odd:border-r-border">
+            <LinkTile {...tile} />
+          </li>
+        ))}
+      </ul>
+      <p className="meta px-4 py-3 text-center sm:px-6">Based in {personalInfo.location}</p>
     </SectionFrame>
   );
 }

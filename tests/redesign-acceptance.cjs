@@ -5,7 +5,7 @@ const { chromium } = require('@playwright/test');
 const { browserOptions } = require('./browser-options.cjs');
 
 const base = process.argv[2] || 'http://127.0.0.1:3000';
-const slugs = ['darsi-nurse', 'sapadarsi-sapabidan', 'abadi-jaya-film', 'calmify', 'kaki-lima'];
+const slugs = ['ratu-ai', 'darsi-nurse', 'sapadarsi-sapabidan', 'abadi-jaya-film', 'calmify', 'kaki-lima'];
 const results = [];
 async function check(name, fn) {
   try { await fn(); results.push(['PASS', name]); }
@@ -35,22 +35,24 @@ const visibleRows = page => page.locator('#projects li[data-category]:visible').
     }
   });
 
-  await check('five projects, no duplicate rows, each links to its case study', async () => {
-    assert.equal(await page.locator('#projects li[data-category]').count(), 5);
+  await check('six projects, no duplicate rows, each links to its case study', async () => {
+    assert.equal(await page.locator('#projects li[data-category]').count(), 6);
     for (const slug of slugs) assert.equal(await page.locator(`#projects a[href="/projects/${slug}"]`).count(), 1, slug);
   });
 
   await check('filter: categories, All restores, live count', async () => {
     const radio = name => page.getByRole('radio', { name });
+    // Glass is on by default and mounts after load + idle; wait for it so the swap cannot race the clicks.
+    if (process.env.EXPECT_GLASS !== '0') await page.locator('#projects [data-glass-host]').first().waitFor({ timeout: 20000 });
     await radio('AI & Automation').click();
-    assert.equal(await visibleRows(page), 2);
+    assert.equal(await visibleRows(page), 3);
     await radio('Web').click();
     assert.equal(await visibleRows(page), 1);
     await radio('Design').click();
     assert.equal(await visibleRows(page), 2);
     assert.match(await page.locator('#projects [aria-live]').innerText(), /2 projects shown/);
     await radio('All').click();
-    assert.equal(await visibleRows(page), 5);
+    assert.equal(await visibleRows(page), 6);
   });
 
   await check('filter: keyboard arrows move selection and focus', async () => {
@@ -58,14 +60,29 @@ const visibleRows = page => page.locator('#projects li[data-category]:visible').
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.getByRole('radio', { name: 'AI & Automation' }).getAttribute('aria-checked'), 'true');
     assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'AI & Automation');
-    assert.equal(await visibleRows(page), 2);
+    assert.equal(await visibleRows(page), 3);
     // Arrow keys wrap (WAI-ARIA radio group); Home/End are not provided by UI SDK's segmented control.
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowLeft');
     assert.equal(await page.getByRole('radio', { name: 'Design' }).getAttribute('aria-checked'), 'true');
     await page.keyboard.press('ArrowRight');
-    assert.equal(await visibleRows(page), 5);
+    assert.equal(await visibleRows(page), 6);
     assert.equal(await page.locator('#projects [role="radio"][tabindex="0"]').count(), 1, 'single tab stop');
+  });
+
+  await check('tech stack: every CV skill named, one tab stop, arrows move, label shows on focus', async () => {
+    const cells = page.locator('#skills [data-tech]');
+    assert.equal(await cells.count(), 35);
+    assert.equal(await page.locator('#skills [data-tech][tabindex="0"]').count(), 1, 'single tab stop');
+    await cells.first().focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.evaluate(() => document.activeElement?.querySelector('.sr-only')?.textContent), 'JavaScript');
+    await page.keyboard.press('ArrowDown');
+    const below = await page.evaluate(() => document.activeElement?.closest('ul')?.getAttribute('aria-label'));
+    assert.equal(below, 'Artificial Intelligence & Machine Learning');
+    await page.waitForTimeout(250);
+    const tip = await page.evaluate(() => getComputedStyle(document.activeElement.querySelector('.tech-tip')).opacity);
+    assert.equal(tip, '1');
   });
 
   await check('theme: toggle cycles and persists across reload', async () => {
@@ -129,7 +146,7 @@ const visibleRows = page => page.locator('#projects li[data-category]:visible').
     const noJs = await browser.newContext({ javaScriptEnabled: false });
     const p = await noJs.newPage();
     await p.goto(base + '/');
-    assert.equal(await p.locator('#projects li[data-category]:visible').count(), 5);
+    assert.equal(await p.locator('#projects li[data-category]:visible').count(), 6);
     await noJs.close();
   });
 

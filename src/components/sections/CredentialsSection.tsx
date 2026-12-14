@@ -1,69 +1,75 @@
+import type { ReactNode } from "react";
+import { FileBadge, GraduationCap, Users } from "lucide-react";
 import { education, organizations, patents } from "@/lib/portfolio-data";
-import { SectionFrame } from "@/components/ui/SectionFrame";
+import { Band, SectionFrame } from "@/components/ui/SectionFrame";
+import { Pills } from "@/components/ui/Pills";
 
-function Block({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
+/** One entry: icon rail on the left, content on the right (same rhythm as the experience timeline). */
+function Entry({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
-    <div id={id} className="grid scroll-mt-16 gap-x-8 gap-y-1 border-t border-divider py-5 first:border-t-0 first:pt-0 sm:grid-cols-[9rem_1fr]">
-      <h3 className="meta sm:pt-0.5">{label}</h3>
-      <div className="min-w-0">{children}</div>
+    <div className="grid grid-cols-[3.5rem_1fr] sm:grid-cols-[4.5rem_1fr]">
+      <div aria-hidden="true" className="flex justify-center">
+        <span className="tile mt-5 size-8 rounded-full">{icon}</span>
+      </div>
+      <div className="min-w-0 border-l border-border px-4 py-5 sm:px-6">{children}</div>
     </div>
   );
 }
 
-/** Education, leadership and the pending patent, kept compact. */
+const glyph = { size: 16, strokeWidth: 1.75 } as const;
+
+/** Education, organization and patent, in the CV's order. `#credentials` is kept as a legacy anchor. */
 export function CredentialsSection() {
   return (
-    <SectionFrame id="credentials" title="Education, leadership & patent">
-      <Block id="education" label="Education">
-        <p className="font-semibold leading-snug tracking-tight">{education.institution}</p>
-        <p className="text-sm text-muted-foreground">{education.degree}</p>
-        <p className="meta mt-1">
-          {education.period}
-          <span aria-hidden="true"> · </span>GPA {education.gpa}
-        </p>
-        <p className="mt-2 text-[0.9375rem] text-muted-foreground">
-          <span className="text-foreground">Focus areas: </span>
-          {education.focusAreas.join(", ")}
-        </p>
-      </Block>
+    <div id="credentials" className="scroll-mt-16">
+      <SectionFrame id="education" title="Education">
+        <Entry icon={<GraduationCap {...glyph} />}>
+          <h3 className="text-lg font-semibold leading-snug tracking-tight">{education.institution}</h3>
+          <p className="text-[0.9375rem]">{education.degree}</p>
+          <p className="meta mt-0.5">
+            {education.period}
+            <span aria-hidden="true"> | </span>GPA {education.gpa}
+          </p>
+          <Pills items={education.focusAreas} label="Focus areas" className="mt-4" />
+        </Entry>
+      </SectionFrame>
 
-      <Block id="organization" label="Leadership">
+      <Band />
+
+      <SectionFrame id="organization" title="Organization" count={organizations.length}>
         {organizations.map((org) => (
-          <div key={org.title}>
-            <p className="font-semibold leading-snug tracking-tight">{org.title}</p>
-            <p className="text-sm text-muted-foreground">{org.organization}</p>
-            <p className="meta mt-1">{org.period}</p>
-            <p className="mt-2 max-w-[65ch] text-[0.9375rem] leading-relaxed">{org.description}</p>
-            <details className="disclosure mt-2 text-[0.9375rem]">
-              <summary className="inline-flex min-h-8 items-center rounded-sm text-sm text-muted-foreground hover:text-foreground">
-                Highlights ({org.highlights.length})
-              </summary>
-              <ul className="mt-1 max-w-[65ch] list-disc space-y-1 pl-5 leading-relaxed text-muted-foreground marker:text-border">
-                {org.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
-                ))}
-              </ul>
-            </details>
-          </div>
+          <Entry key={org.title} icon={<Users {...glyph} />}>
+            <p className="text-sm font-medium">{org.organization}</p>
+            <h3 className="mt-1 text-lg font-semibold leading-snug tracking-tight">{org.title}</h3>
+            <p className="meta mt-0.5">{org.period}</p>
+            <ul className="mt-3 max-w-[72ch] list-disc space-y-1.5 pl-5 text-[0.9375rem] leading-relaxed text-muted-foreground marker:text-border">
+              {org.highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
+          </Entry>
         ))}
-      </Block>
+      </SectionFrame>
 
-      <Block id="patent" label="Patent">
+      <Band />
+
+      <SectionFrame id="patent" title="Patents & Certification" count={patents.length}>
         {patents.map((patent) => (
-          <div key={patent.name}>
-            <p className="font-semibold leading-snug tracking-tight">{patent.name}</p>
-            <p className="meta mt-1">
+          <Entry key={patent.name} icon={<FileBadge {...glyph} />}>
+            <p className="meta">
               {patent.title}
-              <span aria-hidden="true"> · </span>
+              <span aria-hidden="true"> | </span>
               {patent.year}
-              <span aria-hidden="true"> · </span>
-              {/* Status is stated in text, not colour. */}
-              <span className="rounded-sm border border-border px-1.5 py-px text-foreground">Status: {patent.status}</span>
             </p>
-            <p className="mt-2 max-w-[65ch] text-[0.9375rem] leading-relaxed text-muted-foreground">{patent.description}</p>
-          </div>
+            <h3 className="mt-1 max-w-[70ch] text-lg font-semibold leading-snug tracking-tight">{patent.name}</h3>
+            <p className="mt-2">
+              {/* Status is stated in text, not colour. */}
+              <span className="pill text-foreground">Status: {patent.status}</span>
+            </p>
+            <p className="mt-3 max-w-[70ch] text-[0.9375rem] leading-relaxed text-muted-foreground">{patent.description}</p>
+          </Entry>
         ))}
-      </Block>
-    </SectionFrame>
+      </SectionFrame>
+    </div>
   );
 }

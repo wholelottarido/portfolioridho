@@ -26,6 +26,7 @@ export type Project = {
   demoLinks?: { label: string; href: string }[];
   websiteLinks?: { label: string; href: string }[];
   prototypeLinks?: { label: string; href: string }[];
+  sourceLinks?: { label: string; href: string }[];
   embedUrl?: string;
   embedTitle?: string;
   architecture?: string;
@@ -79,30 +80,121 @@ export type SocialLink = {
 
 export const personalInfo = {
   name: "Ridho Muhammad Dafi",
+  shortName: "Ridho",
   role: "Fullstack & AI Developer",
   headline:
     "Building full-stack applications, AI agents, and on-premise healthcare systems.",
   description:
-    "I am a Computer and Multimedia Engineering Technology student focused on full-stack web development, artificial intelligence, local LLM deployment, and data-driven systems. I build practical digital solutions using Next.js, TypeScript, PostgreSQL, Ollama, VoltAgent, RAG, and on-premise infrastructure.",
+    "Fullstack & AI Developer focused on full-stack web development, AI agents, local LLM deployment, and data-driven systems. I build practical digital solutions using Next.js, TypeScript, PostgreSQL, Ollama, VoltAgent, RAG, and on-premise infrastructure.",
+  currentRole: "AI Developer at PT Mustika Ratu Tbk",
   location: "DKI Jakarta, Indonesia",
-  education: "Computer and Multimedia Engineering Technology Student",
+  timeZone: "Asia/Jakarta",
+  education: "B.A.Sc. Computer, Multimedia Engineering Technology, PENS (2022 - 2026)",
   availability: "Open to Internship, Full-time, Freelance, and Collaboration opportunities",
   email: "eridhooo19@gmail.com",
   phone: "089684044070",
   showPublicPhone: true,
-  cvPath: "/cv.pdf"
+  cvPath: "/cv.pdf",
+  siteUrl: "https://portfolioridho-sandy.vercel.app"
 };
+
+/** Short facts for the About list; every line is taken from the CV. */
+export const aboutPoints: { icon: "user" | "briefcase" | "health" | "patent" | "education" | "open"; text: string }[] = [
+  { icon: "user", text: personalInfo.description },
+  {
+    icon: "briefcase",
+    text: "Currently an AI Developer at PT Mustika Ratu Tbk (MagangHub Internship Program), building an enterprise AI agent system with VoltAgent, Next.js, and TypeScript."
+  },
+  {
+    icon: "health",
+    text: "Led DARSI Nurse, an on-premise generative AI nurse assistant evaluated with 150 automated test scenarios across five workflows."
+  },
+  {
+    icon: "patent",
+    text: "Patent claim pending (2025): automatic digital form filling through voice transcription and context interpretation using STT and LLMs."
+  },
+  {
+    icon: "education",
+    text: "Computer, Multimedia Engineering Technology at Politeknik Elektronika Negeri Surabaya (2022 - 2026), GPA 3.7 / 4.0."
+  },
+  { icon: "open", text: "Open to internship, full-time, freelance, and collaboration opportunities." }
+];
 
 export const navLinks: NavLink[] = [
   // `#home` remains a valid anchor on the profile section; the monogram links home.
-  { label: "Work", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
+  { label: "Work", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" }
 ];
 
 export const projects: Project[] = [
+  {
+    title: "Ratu AI",
+    slug: "ratu-ai",
+    category: "ai",
+    subtitle: "Enterprise AI Agent Platform for Mustika Ratu",
+    role: "AI Developer",
+    shortDescription:
+      "An enterprise AI agent platform integrating internal company databases, business tools, and knowledge retrieval through web and WhatsApp interfaces.",
+    fullDescription:
+      "Ratu AI was built for PT Mustika Ratu Tbk so employees can interact with company knowledge and internal systems, with controlled database access and human approval for sensitive actions.",
+    features: [
+      "Web and WhatsApp AI agent interfaces",
+      "AI agent orchestration and tool calling with VoltAgent",
+      "Intelligent routing and interaction with internal business data",
+      "RAG with document ingestion, embedding-based retrieval, PDF processing, and OCR",
+      "Semantic knowledge search",
+      "PostgreSQL and MySQL with controlled read/write operations",
+      "SQL safeguards and role-based permissions",
+      "Human-in-the-loop approval workflows",
+      "Business workflows: employee overtime requests, recruitment data, ticket management, and approvals"
+    ],
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "VoltAgent",
+      "PostgreSQL",
+      "MySQL",
+      "Ollama",
+      "RAG",
+      "AI SDK",
+      "Baileys",
+      "REST API"
+    ],
+    sourceLinks: [{ label: "GitHub Repository", href: "https://github.com/wholelottarido/ai-agent-mustikaratu" }],
+    caseStudySections: [
+      {
+        title: "Overview",
+        content:
+          "An enterprise AI agent platform that connects internal company databases, business tools, and knowledge retrieval, available through a web interface and WhatsApp."
+      },
+      {
+        title: "Agent Orchestration",
+        content:
+          "AI agent orchestration and tool-calling workflows were built with VoltAgent, supporting intelligent routing and interaction with internal business data."
+      },
+      {
+        title: "Knowledge Retrieval",
+        content:
+          "RAG capabilities cover document ingestion, embedding-based retrieval, PDF processing, OCR, and semantic knowledge search."
+      },
+      {
+        title: "Data Access & Safeguards",
+        content:
+          "PostgreSQL and MySQL are integrated with controlled read/write operations, SQL safeguards, role-based permissions, and human-in-the-loop approval for database writes and sensitive business actions."
+      },
+      {
+        title: "Testing",
+        content:
+          "Business workflows, including employee overtime requests, recruitment data, ticket management, and approval processes, were developed and tested, along with agent routing, tool execution, database connectivity, and access permissions."
+      }
+    ]
+  },
   {
     title: "DARSI Nurse",
     slug: "darsi-nurse",
@@ -364,16 +456,31 @@ export const experiences: Experience[] = [
     title: "Full-stack Web Developer",
     company: "Freelance / Independent Project",
     period: "2023 - Present",
-    type: "Freelance / Independent Project",
-    description:
-      "Developed full-stack web applications, corporate websites, and mobile app UI design projects.",
+    type: "Freelance",
+    description: "Developed full-stack web applications, corporate websites, and mobile app UI design projects.",
     highlights: [
-      "Architected and engineered a full-stack corporate web application for Abadi Jaya Film.",
-      "Implemented a custom-built warranty validation engine with optimized database querying for real-time tracking.",
-      "Designed the Calmify mental health mobile app UI with a calming visual hierarchy and mobile-first flow.",
-      "Designed the Kaki Lima mobile app UI for UMKM browsing and ordering with a clear action structure."
+      "Architected and engineered a full-stack corporate web application for Abadi Jaya Film, implementing a custom-built warranty validation engine with optimized database querying for real-time tracking.",
+      "Developed Rent-A-Top, a scalable rental platform utilizing complex state management and modular component architecture to streamline the user booking lifecycle.",
+      "Built and deployed HobiKita, a responsive lifestyle web application leveraging optimized build pipelines and CI/CD workflows via GitHub Pages for high-availability access."
     ],
-    tags: ["Next.js", "Figma", "UI/UX", "TypeScript", "REST API"]
+    tags: ["Next.js", "TypeScript", "REST API", "GitHub Pages"]
+  },
+  {
+    title: "AI Developer",
+    company: "PT Mustika Ratu Tbk",
+    period: "Sep 2026 - Present",
+    type: "MagangHub Internship Program",
+    description:
+      "Developing an enterprise AI agent system to support internal business operations and automate workflows.",
+    highlights: [
+      "Developed an enterprise AI Agent system using VoltAgent, Next.js, and TypeScript to support internal business operations and automate workflows.",
+      "Integrated AI Agents with PostgreSQL and MySQL databases, implementing tool calling, SQL query safeguards, and role-based data access.",
+      "Built Retrieval-Augmented Generation (RAG) workflows for internal knowledge retrieval, including document processing, PDF extraction, OCR, and semantic search.",
+      "Developed web-based and WhatsApp AI Agent interfaces to enable employees to interact with company knowledge and internal systems.",
+      "Implemented human-in-the-loop approval mechanisms to control database write operations and sensitive business actions.",
+      "Conducted functional testing of agent routing, tool execution, database connectivity, access permissions, and business workflows."
+    ],
+    tags: ["VoltAgent", "Next.js", "TypeScript", "PostgreSQL", "MySQL", "RAG"]
   },
   {
     title: "AI Researcher & Developer | Project Leader",
@@ -383,11 +490,11 @@ export const experiences: Experience[] = [
     description:
       "Led the DARSI Nurse project and developed an on-premise generative AI-based nurse assistant system for healthcare workflow support.",
     highlights: [
-      "Led project task distribution, development flow, team coordination, and feature implementation planning.",
+      "Led the DARSI Nurse project by managing task distribution, development flow, team coordination, and feature implementation planning.",
       "Developed an on-premise generative AI-based nurse assistant system to support triage, patient monitoring, SOAP notes, ICD-10 recommendation, and nurse operational assistance.",
       "Designed AI agent workflows using VoltAgent, local language models, PostgreSQL, Ollama, and tool-calling mechanisms.",
       "Integrated frontend, backend API, database, AI agent, and local inference server into a unified on-premise healthcare support system.",
-      "Evaluated the system using 150 automated test scenarios across five workflows."
+      "Evaluated the system using 150 automated test scenarios across five workflows to measure accuracy, task success, tool success, and response time."
     ],
     tags: ["VoltAgent", "Ollama", "PostgreSQL", "Next.js", "AI Agents"]
   },
@@ -399,13 +506,11 @@ export const experiences: Experience[] = [
     description:
       "Worked on AI infrastructure, on-premise deployment, RAG pipeline, local LLM deployment, and secure server environment for sensitive medical data processing.",
     highlights: [
-      "Architected a bare-metal hypervisor infrastructure using Proxmox VE.",
-      "Deployed isolated Ubuntu VMs and LXCs for secure on-premise data processing.",
-      "Engineered a Retrieval-Augmented Generation pipeline integrating local LLMs and vector search.",
-      "Optimized server resource allocation and containerized AI model deployments.",
-      "Improved low-latency inference in an air-gapped network environment."
+      "Architected a bare-metal hypervisor infrastructure utilizing Proxmox VE, deploying isolated Ubuntu VMs/LXCs to ensure secure, on-premise data processing for sensitive medical records.",
+      "Engineered a Retrieval-Augmented Generation (RAG) pipeline integrating local LLMs and vector search to orchestrate autonomous hospital workflows and optimize clinical data retrieval.",
+      "Optimized server resource allocation and containerized AI model deployments to achieve low-latency inference within an air-gapped network environment."
     ],
-    tags: ["Proxmox VE", "Ubuntu", "Nginx", "PM2", "RAG"]
+    tags: ["Proxmox VE", "Ubuntu", "RAG", "Local LLM"]
   },
   {
     title: "Front-End App Developer & UI/UX Designer",
@@ -415,11 +520,8 @@ export const experiences: Experience[] = [
     description:
       "Designed interactive prototypes and developed mobile application interfaces using Figma, Flutter, and Dart.",
     highlights: [
-      "Architected high-fidelity interactive prototypes.",
-      "Established a scalable design system in Figma.",
-      "Engineered mobile application interfaces using Flutter and Dart.",
-      "Translated UI design into pixel-perfect mobile application screens.",
-      "Improved cross-platform user experience."
+      "Architected high-fidelity interactive prototypes and established a scalable design system in Figma to ensure cohesive cross-platform user experiences.",
+      "Engineered highly performant mobile applications in Flutter/Dart, strictly adhering to declarative programming paradigms and pixel-perfect UI translation."
     ],
     tags: ["Figma", "Flutter", "Dart", "UI/UX"]
   }
@@ -428,7 +530,18 @@ export const experiences: Experience[] = [
 export const skills: SkillGroup[] = [
   {
     category: "Programming Languages",
-    items: ["TypeScript", "JavaScript", "Python", "HTML5", "CSS3", "Dart"]
+    items: ["TypeScript", "JavaScript", "Python", "HTML5/CSS3", "Dart"]
+  },
+  {
+    category: "Artificial Intelligence & Machine Learning",
+    items: [
+      "Retrieval-Augmented Generation (RAG)",
+      "Local LLM Deployment (Ollama, Llama 3.2)",
+      "Autonomous AI Agents (VoltAgent)",
+      "Computer Vision (YOLO, OpenCV)",
+      "Natural Language Processing (NLP)",
+      "OCR & PDF Processing"
+    ]
   },
   {
     category: "Frontend Web & Mobile Development",
@@ -436,39 +549,18 @@ export const skills: SkillGroup[] = [
   },
   {
     category: "Backend & Databases",
-    items: ["Node.js", "Express.js", "PostgreSQL", "MySQL", "SQLite", "PapaParse", "LibSQL", "REST API"]
+    items: ["Node.js", "Express", "PostgreSQL", "MySQL", "SQLite", "LibSQL", "PapaParse", "REST API"]
   },
   {
-    category: "Artificial Intelligence & Machine Learning",
-    items: [
-      "Retrieval-Augmented Generation",
-      "RAG",
-      "Local LLM Deployment",
-      "Ollama",
-      "Llama 3.2",
-      "Autonomous AI Agents",
-      "VoltAgent",
-      "Computer Vision",
-      "YOLO",
-      "OpenCV",
-      "Natural Language Processing",
-      "Vector Search"
-    ]
-  },
-  {
-    category: "Infrastructure & DevOps",
-    items: ["Proxmox VE", "Ubuntu Linux", "Nginx", "PM2", "Git", "GitHub", "Local Server Deployment", "On-Premise Deployment"]
-  },
-  {
-    category: "Leadership & Collaboration",
-    items: ["Project Leadership", "Team Coordination", "Project Management", "Documentation", "Communication", "Problem Solving"]
+    category: "Infrastructure, DevOps & Integrations",
+    items: ["Proxmox VE", "Ubuntu Linux", "Git/GitHub", "WhatsApp Bot Integration (Baileys)", "Workflow Automation"]
   }
 ];
 
 export const education: Education = {
   institution: "Politeknik Elektronika Negeri Surabaya",
   degree: "Bachelor of Applied Science in Computer, Multimedia Engineering Technology",
-  period: "2022 - Present",
+  period: "2022 - 2026",
   gpa: "3.7 / 4.0",
   focusAreas: [
     "Full-stack web development",
@@ -489,12 +581,11 @@ export const organizations: Organization[] = [
     description:
       "Led student development programs, orientation activities, staff regeneration, PKM workshop, and leadership training programs for Multimedia Broadcasting students.",
     highlights: [
-      "Directed strategic soft-skill development initiatives for freshmen.",
-      "Designed training modules focused on leadership, teamwork, and organizational management.",
-      "Spearheaded a 4-week orientation and cadreization program with 96% retention and participation rate.",
-      "Organized a Student Creativity Program workshop with 100% attendance rate.",
-      "Executed annual staff regeneration and recruited 43 qualified junior staff candidates.",
-      "Facilitated LKMM Pra-TD and LKMM TD leadership training programs."
+      "Directed the strategic soft-skill development initiatives for freshmen, designing comprehensive training modules focused on leadership, teamwork, and organizational management.",
+      "Spearheaded a 4-week intensive orientation and cadreization program (IWO/OPP), achieving a 96% retention and participation rate (116 out of 120 students).",
+      "Orchestrated a Student Creativity Program (PKM) Workshop with a 100% attendance rate (120 students) to foster academic research and innovation capabilities.",
+      "Executed the annual staff regeneration program for the 2025/2026 period, assessing and recruiting 43 qualified junior staff candidates and fully meeting the department's KPI.",
+      "Organized and facilitated Student Management Leadership Trainings (LKMM Pra-TD & LKMM TD), empowering students with problem-solving and event management skills through team-based practical projects."
     ]
   }
 ];
@@ -503,7 +594,7 @@ export const patents: Patent[] = [
   {
     title: "Patent Claim",
     name:
-      "Automatic Digital Form Filling Method through Voice Transcription and Context Interpretation using Speech-to-Text and Large Language Models",
+      "Automatic Digital Form Filling Method through Voice Transcription and Context Interpretation using Speech-to-Text (STT) and Large Language Models (LLM)",
     status: "Pending",
     year: "2025",
     description:

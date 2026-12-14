@@ -1,12 +1,15 @@
 /**
- * Liquid Glass filter (WebGL lens on the project filter). Off by default.
+ * Liquid Glass filter (WebGL lens on the project filter). On by default, at the owner's request
+ * (14 Dec 2026), with the trade-off below accepted.
  *
  * Measured on 14 Dec 2026 (AMD Radeon, Chrome via ANGLE/D3D11): the lens compiles its
  * shader synchronously, which blocks the main thread for ~7.3–7.8 s on a visitor's first
  * load (cold GPU shader cache). The official docs site shows the same freeze, so this is
  * upstream behaviour. Warm loads are fast. See docs/redesign-status.md.
  *
- * Enable for evaluation with NEXT_PUBLIC_LIQUID_GLASS=1 at build time (for example in a
- * Vercel preview). When off, the glass code is not loaded at all.
+ * To soften it, ProjectFilter mounts the glass control only after the page has loaded and
+ * the browser is idle; the CSS tabs are shown until then.
+ *
+ * Build with NEXT_PUBLIC_LIQUID_GLASS=0 to turn it off; the glass code is then not loaded at all.
  */
-export const LIQUID_GLASS_FILTER = process.env.NEXT_PUBLIC_LIQUID_GLASS === "1";
+export const LIQUID_GLASS_FILTER = process.env.NEXT_PUBLIC_LIQUID_GLASS !== "0";

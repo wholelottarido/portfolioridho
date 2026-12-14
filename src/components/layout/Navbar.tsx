@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -68,7 +68,7 @@ export function Navbar() {
 
   return (
     <header ref={headerRef} className="sticky top-0 z-50 border-b border-border bg-background">
-      <div className="frame frame-ruled flex h-16 items-center justify-between gap-3 px-4 sm:px-8">
+      <div className="frame frame-ruled flex h-14 items-center justify-between gap-3 px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5 rounded-sm" aria-label={`${personalInfo.name}, home`}>
           <Monogram />
           <span className="hidden text-sm font-medium tracking-tight min-[380px]:inline">{personalInfo.name}</span>

@@ -4,7 +4,7 @@ import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import type { FilterTabsProps } from "@/components/sections/FilterTabs";
 
 /**
- * Liquid Glass variant of the category control (opt-in, see `src/lib/features.ts`).
+ * Liquid Glass variant of the category control (on by default, see `src/lib/features.ts`).
  * GlassTabs provides the radiogroup, one tab stop and arrow keys; its WebGL lens
  * travels to the selection and it falls back to its CSS pill without WebGL2.
  */

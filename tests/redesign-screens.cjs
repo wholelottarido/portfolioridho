@@ -8,7 +8,7 @@ const { browserOptions } = require('./browser-options.cjs');
 
 const base = process.argv[2] || 'http://127.0.0.1:3000';
 const out = process.argv[3] || 'artifacts/redesign/shots';
-const slugs = ['darsi-nurse', 'sapadarsi-sapabidan', 'abadi-jaya-film', 'calmify', 'kaki-lima'];
+const slugs = ['ratu-ai', 'darsi-nurse', 'sapadarsi-sapabidan', 'abadi-jaya-film', 'calmify', 'kaki-lima'];
 const widths = [320, 375, 390, 768, 1024, 1440];
 
 (async () => {

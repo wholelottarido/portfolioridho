@@ -6,8 +6,8 @@ export function Footer() {
   return (
     <footer className="border-t border-border">
       <div className="frame frame-ruled">
-        <div aria-hidden="true" className="hatch h-6 border-b border-border" />
-        <div className="flex flex-col gap-5 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div aria-hidden="true" className="band bleed-b" />
+        <div className="flex flex-col gap-5 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex items-center gap-3">
             <Link href="/" aria-label={`${personalInfo.name}, home`} className="rounded-sm">
               <Monogram />

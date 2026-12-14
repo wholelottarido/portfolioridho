@@ -43,7 +43,7 @@
 }
 
 @theme {
-  --container-frame: 880px;
+  --container-frame: 1024px;
   --text-meta: 0.8125rem;
   --text-meta--line-height: 1.5;
 }
@@ -64,6 +64,12 @@
     -moz-osx-font-smoothing: grayscale;
     scroll-padding-top: 5rem;
     text-rendering: optimizeLegibility;
+  }
+
+  html,
+  body {
+    /* Full-bleed rules reach past the frame; clip keeps them from adding horizontal scroll. */
+    overflow-x: clip;
   }
 
   body {
@@ -103,32 +109,74 @@
     width: 100%;
     max-width: var(--container-frame);
   }
-  @media (min-width: 960px) {
+  @media (min-width: 1040px) {
     .frame-ruled {
       border-inline: 1px solid var(--border);
     }
   }
 
-  .section {
+  /* Horizontal rules that run edge to edge of the viewport while the box stays in the frame.
+     border-image outset paints outside the box without creating scrollable overflow. */
+  .bleed-t {
     border-top: 1px solid var(--border);
-    padding: 2rem 1rem;
+    border-image: linear-gradient(var(--border) 0 0) 1 / 1px 0 0 / 0 100vw;
   }
-  @media (min-width: 640px) {
-    .section {
-      padding: 2rem 2rem;
-    }
+  .bleed-b {
+    border-bottom: 1px solid var(--border);
+    border-image: linear-gradient(var(--border) 0 0) 1 / 0 0 1px / 0 100vw;
+  }
+  .bleed-y {
+    border-block: 1px solid var(--border);
+    border-image: linear-gradient(var(--border) 0 0) 1 / 1px 0 / 0 100vw;
   }
 
+  /* Hatched separator band between sections; decorative only. */
+  .band {
+    height: 2rem;
+    background-image: repeating-linear-gradient(-45deg, var(--hatch) 0 1px, transparent 1px 8px);
+  }
+
+  /* Centred section heading, ruled underneath. */
+  .section-heading {
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+    text-align: center;
+  }
   .section-title {
-    font-size: 1.125rem;
-    line-height: 1.4;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
   @media (min-width: 640px) {
     .section-title {
-      font-size: 1.25rem;
+      font-size: 1.5rem;
     }
+  }
+
+  /* Small bordered icon tile used in info rows, social links and the timeline. */
+  .tile {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--muted-foreground);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  }
+
+  /* Rounded technology label. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    padding: 0.125rem 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
   }
 
   .meta {
@@ -177,6 +225,15 @@
     content: "−";
   }
 
+  @keyframes ring-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .ring-turn {
+    animation: ring-turn 40s linear infinite;
+  }
+
   .skip-link {
     position: fixed;
     left: 1rem;
@@ -208,6 +265,101 @@
 }
 #projects [data-glass-host] [role="radio"][aria-checked="false"]:hover {
   color: var(--foreground);
+}
+
+/* Tech Stack logo grid: grey at rest; on hover or keyboard focus the cell tints, the mark
+   takes its brand colour and the name appears above it. */
+.tech-cell {
+  color: var(--muted-foreground);
+  transition: background-color 150ms ease;
+}
+.tech-cell .tech-mark {
+  fill: currentColor;
+  transition: fill 150ms ease;
+}
+.tech-cell .tech-logo {
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+.tech-cell:hover,
+.tech-cell:focus-visible {
+  z-index: 20;
+  background: var(--surface);
+  color: var(--foreground);
+}
+.tech-cell:hover .tech-logo,
+.tech-cell:focus-visible .tech-logo {
+  background: var(--background);
+  transform: scale(1.08);
+}
+.tech-cell:hover .tech-mark,
+.tech-cell:focus-visible .tech-mark {
+  fill: var(--brand, currentColor);
+}
+.dark .tech-cell[data-dark-brand]:hover .tech-mark,
+.dark .tech-cell[data-dark-brand]:focus-visible .tech-mark {
+  fill: var(--foreground);
+}
+.tech-tip {
+  pointer-events: none;
+  position: absolute;
+  bottom: calc(100% - 0.5rem);
+  left: 50%;
+  z-index: 30;
+  width: max-content;
+  max-width: 14rem;
+  translate: -50% 4px;
+  opacity: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--background);
+  padding: 0.25rem 0.625rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--foreground);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
+  transition: opacity 150ms ease, translate 150ms ease;
+}
+.tech-tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  translate: -50% -50%;
+  rotate: 45deg;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+.tech-cell:hover .tech-tip,
+.tech-cell:focus-visible .tech-tip {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* Keep the label inside the frame on edge columns (columns: 4 / 5 at 480px / 6 at md / 8 at lg). */
+@media (max-width: 479.98px) {
+  .tech-cell:nth-child(4n + 1) .tech-tip { left: 0.25rem; translate: 0 4px; }
+  .tech-cell:nth-child(4n + 1) .tech-tip::after { left: 1.25rem; }
+  .tech-cell:nth-child(4n) .tech-tip { left: auto; right: 0.25rem; translate: 0 4px; }
+  .tech-cell:nth-child(4n) .tech-tip::after { left: auto; right: 1.25rem; translate: 50% -50%; }
+  :is(.tech-cell:nth-child(4n + 1), .tech-cell:nth-child(4n)):is(:hover, :focus-visible) .tech-tip { translate: 0 0; }
+}
+@media (min-width: 480px) and (max-width: 767.98px) {
+  .tech-cell:nth-child(5n + 1) .tech-tip { left: 0.25rem; translate: 0 4px; }
+  .tech-cell:nth-child(5n + 1) .tech-tip::after { left: 1.25rem; }
+  .tech-cell:nth-child(5n) .tech-tip { left: auto; right: 0.25rem; translate: 0 4px; }
+  .tech-cell:nth-child(5n) .tech-tip::after { left: auto; right: 1.25rem; translate: 50% -50%; }
+  :is(.tech-cell:nth-child(5n + 1), .tech-cell:nth-child(5n)):is(:hover, :focus-visible) .tech-tip { translate: 0 0; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .tech-cell:nth-child(6n + 1) .tech-tip { left: 0.25rem; translate: 0 4px; }
+  .tech-cell:nth-child(6n + 1) .tech-tip::after { left: 1.25rem; }
+  .tech-cell:nth-child(6n) .tech-tip { left: auto; right: 0.25rem; translate: 0 4px; }
+  .tech-cell:nth-child(6n) .tech-tip::after { left: auto; right: 1.25rem; translate: 50% -50%; }
+  :is(.tech-cell:nth-child(6n + 1), .tech-cell:nth-child(6n)):is(:hover, :focus-visible) .tech-tip { translate: 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

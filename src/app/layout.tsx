@@ -5,11 +5,13 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { themeInitScript } from "@/lib/theme";
+import { personalInfo } from "@/lib/portfolio-data";
 
 const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(personalInfo.siteUrl),
   title: "Ridho Muhammad Dafi | Fullstack & AI Developer",
   description:
     "Portfolio of Ridho Muhammad Dafi, a Fullstack & AI Developer focused on AI agents, local LLM deployment, on-premise healthcare systems, and modern web applications.",
@@ -32,9 +34,8 @@ export const metadata: Metadata = {
     description:
       "Portfolio of Ridho Muhammad Dafi, a Fullstack & AI Developer focused on AI agents, local LLM deployment, on-premise healthcare systems, and modern web applications.",
     type: "website",
-    // Placeholder values preserved from main; replace once the canonical domain is confirmed.
-    url: "https://example.com",
-    images: ["https://example.com/og-image.png"]
+    // Portfolio URL as listed on the CV. No OG image is set until a real one exists.
+    url: personalInfo.siteUrl
   }
 };
 

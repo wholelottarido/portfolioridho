@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { personalInfo, projectCategories, projects } from "@/lib/portfolio-data";
 import { ExternalLink } from "@/components/ui/ExternalLink";
-import { InlineList } from "@/components/ui/InlineList";
+import { Pills } from "@/components/ui/Pills";
 import { ProjectMark } from "@/components/ui/ProjectMark";
+import { Band } from "@/components/ui/SectionFrame";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -25,11 +26,15 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   };
 }
 
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
+/** Numbered row: label column with a dashed rule, content on the right (same rhythm as Tech Stack). */
+function Block({ index, title, children }: { index: number; title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-x-8 gap-y-2 border-t border-divider py-6 first:border-t-0 sm:grid-cols-[9rem_1fr]">
-      <h2 className="text-sm font-semibold tracking-tight sm:pt-0.5">{title}</h2>
-      <div className="min-w-0 max-w-[65ch] text-[0.9375rem] leading-relaxed">{children}</div>
+    <section className="grid border-b border-divider last:border-b-0 sm:grid-cols-[14rem_1fr]">
+      <h2 className="flex gap-3 border-b border-dashed border-border px-4 py-3 text-sm font-semibold tracking-tight sm:border-b-0 sm:border-r sm:px-6 sm:py-5">
+        <span className="meta shrink-0 font-normal">{String(index).padStart(2, "0")}</span>
+        {title}
+      </h2>
+      <div className="min-w-0 max-w-[70ch] px-4 py-4 text-[0.9375rem] leading-relaxed sm:px-6 sm:py-5">{children}</div>
     </section>
   );
 }
@@ -41,14 +46,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const category = projectCategories.find((c) => c.value === project.category)?.label;
   const architectureSteps = project.architecture?.split(" -> ").filter(Boolean) ?? [];
-  const links = [...(project.websiteLinks ?? []), ...(project.prototypeLinks ?? []), ...(project.demoLinks ?? [])];
+  const links = [
+    ...(project.websiteLinks ?? []),
+    ...(project.prototypeLinks ?? []),
+    ...(project.demoLinks ?? []),
+    ...(project.sourceLinks ?? [])
+  ];
   const index = projects.findIndex((item) => item.slug === project.slug);
   const related = [1, 2, 3].map((offset) => projects[(index + offset) % projects.length]);
 
   return (
     <div className="frame frame-ruled">
       <article>
-        <div className="px-4 pb-8 pt-6 sm:px-8">
+        <div className="bleed-b px-4 py-3 sm:px-6">
           <nav aria-label="Breadcrumb">
             <Link
               href="/#projects"
@@ -58,87 +68,96 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               All work
             </Link>
           </nav>
+        </div>
 
-          <header className="mt-6 flex items-start gap-4">
+        <header className="px-4 py-8 sm:px-6 sm:py-10">
+          <div className="flex items-start gap-4">
             <ProjectMark title={project.title} className="mt-1 hidden sm:inline-flex" />
             <div className="min-w-0">
               <p className="text-sm text-muted-foreground">
                 {project.subtitle}
                 {category ? <span className="meta"> · {category}</span> : null}
               </p>
-              <h1 className="mt-1 text-[clamp(1.75rem,4.2vw,2.25rem)] font-semibold leading-tight tracking-[-0.02em]">
-                {project.title}
-              </h1>
+              <h1 className="mt-1 text-[clamp(1.75rem,4.2vw,2.5rem)] font-bold leading-tight tracking-[-0.03em]">{project.title}</h1>
               <p className="mt-3 max-w-[62ch] text-[1.0625rem] leading-relaxed">{project.shortDescription}</p>
             </div>
-          </header>
+          </div>
+        </header>
 
-          <dl className="mt-8 grid gap-x-8 gap-y-3 border-t border-border pt-5 text-[0.9375rem] sm:grid-cols-[9rem_1fr]">
-            <dt className="meta sm:pt-0.5">Role</dt>
-            <dd>{project.role}</dd>
-            <dt className="meta sm:pt-0.5">Stack</dt>
-            <dd>
-              <InlineList items={project.techStack} label="Technologies" className="text-foreground" />
-            </dd>
-            {links.length ? (
-              <>
-                <dt className="meta sm:pt-0.5">Links</dt>
-                <dd className="flex flex-wrap gap-x-5 gap-y-1">
-                  {links.map((link) => (
-                    <ExternalLink key={`${link.label}-${link.href}`} href={link.href}>
-                      {link.label}
-                    </ExternalLink>
+        <dl className="grid border-t border-border text-[0.9375rem] sm:grid-cols-[14rem_1fr]">
+          <dt className="meta border-b border-dashed border-border px-4 pt-3 sm:border-r sm:px-6 sm:py-3">Role</dt>
+          <dd className="border-b border-divider px-4 pb-3 sm:px-6 sm:py-3">{project.role}</dd>
+          <dt className="meta border-b border-dashed border-border px-4 pt-3 sm:border-r sm:px-6 sm:py-3">Stack</dt>
+          <dd className="border-b border-divider px-4 pb-3 pt-1 sm:px-6 sm:py-3">
+            <Pills items={project.techStack} label="Technologies" />
+          </dd>
+          {links.length ? (
+            <>
+              <dt className="meta border-dashed border-border px-4 pt-3 sm:border-r sm:px-6 sm:py-3">Links</dt>
+              <dd className="flex flex-wrap gap-x-5 gap-y-1 px-4 pb-3 sm:px-6 sm:py-3">
+                {links.map((link) => (
+                  <ExternalLink key={`${link.label}-${link.href}`} href={link.href}>
+                    {link.label}
+                  </ExternalLink>
+                ))}
+              </dd>
+            </>
+          ) : null}
+        </dl>
+
+        <Band />
+
+        <div>
+          {[
+            { title: "Summary", body: <p>{project.fullDescription}</p> },
+            ...(project.caseStudySections ?? []).map((section) => ({ title: section.title, body: <p>{section.content}</p> })),
+            ...(architectureSteps.length
+              ? [
+                  {
+                    title: "Architecture",
+                    body: (
+                      <>
+                        <ol className="flex flex-col gap-1.5 font-mono text-[0.8125rem]">
+                          {architectureSteps.map((step, i) => (
+                            <li key={`${step}-${i}`} className="flex items-baseline gap-3">
+                              <span className="w-5 shrink-0 text-right text-muted-foreground">{i + 1}</span>
+                              <span className="rounded-md border border-border bg-surface px-2 py-1">{step}</span>
+                            </li>
+                          ))}
+                        </ol>
+                        <p className="meta mt-3">Request flow, top to bottom.</p>
+                      </>
+                    )
+                  }
+                ]
+              : []),
+            {
+              title: "Key features",
+              body: (
+                <ul className="list-disc space-y-1 pl-5 marker:text-border">
+                  {project.features.map((feature) => (
+                    <li key={feature}>{feature}</li>
                   ))}
-                </dd>
-              </>
-            ) : null}
-          </dl>
-        </div>
-
-        <div className="border-t border-border px-4 sm:px-8">
-          <Block title="Summary">
-            <p>{project.fullDescription}</p>
-          </Block>
-
-          {project.caseStudySections?.map((section) => (
-            <Block key={section.title} title={section.title}>
-              <p>{section.content}</p>
+                </ul>
+              )
+            },
+            ...(project.result ? [{ title: "Evaluation", body: <p>{project.result}</p> }] : [])
+          ].map((block, i) => (
+            <Block key={block.title} index={i + 1} title={block.title}>
+              {block.body}
             </Block>
           ))}
+        </div>
 
-          {architectureSteps.length ? (
-            <Block title="Architecture">
-              <ol className="flex flex-col gap-1.5 font-mono text-[0.8125rem]">
-                {architectureSteps.map((step, i) => (
-                  <li key={`${step}-${i}`} className="flex items-baseline gap-3">
-                    <span className="w-5 shrink-0 text-right text-muted-foreground">{i + 1}</span>
-                    <span className="rounded-[3px] border border-border bg-surface px-2 py-1">{step}</span>
-                  </li>
-                ))}
-              </ol>
-              <p className="meta mt-3">Request flow, top to bottom.</p>
-            </Block>
-          ) : null}
-
-          <Block title="Key features">
-            <ul className="list-disc space-y-1 pl-5 marker:text-border">
-              {project.features.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
-          </Block>
-
-          {project.result ? (
-            <Block title="Evaluation">
-              <p>{project.result}</p>
-            </Block>
-          ) : null}
-
-          {project.embedUrl ? (
-            <section className="border-t border-divider py-6">
-              <h2 className="text-sm font-semibold tracking-tight">{project.embedTitle ?? "Prototype preview"}</h2>
-              <figure className="mt-3">
-                <div className="aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-border bg-surface sm:aspect-video">
+        {project.embedUrl ? (
+          <>
+            <Band />
+            <section aria-labelledby="embed-title">
+              <h2 id="embed-title" className="section-heading section-title">
+                {project.embedTitle ?? "Prototype preview"}
+              </h2>
+              <figure className="px-4 py-5 sm:px-6">
+                <div className="aspect-[16/10] w-full overflow-hidden rounded-md border border-border bg-surface sm:aspect-video">
                   <iframe
                     title={project.embedTitle ?? `${project.title} Figma prototype`}
                     src={project.embedUrl}
@@ -150,18 +169,23 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <figcaption className="meta mt-2">Embedded Figma prototype. Interact inside the frame or open it in Figma.</figcaption>
               </figure>
             </section>
-          ) : null}
-        </div>
+          </>
+        ) : null}
       </article>
 
-      <aside aria-labelledby="related-title" className="section">
-        <h2 id="related-title" className="section-title">
+      <Band />
+
+      <aside aria-labelledby="related-title">
+        <h2 id="related-title" className="section-heading section-title">
           More work
         </h2>
-        <ul className="mt-4">
+        <ul>
           {related.map((item) => (
-            <li key={item.slug} className="border-t border-divider first:border-t-0">
-              <Link href={`/projects/${item.slug}`} className="group flex min-h-12 items-center justify-between gap-4 rounded-sm py-3">
+            <li key={item.slug} className="border-b border-divider last:border-b-0">
+              <Link
+                href={`/projects/${item.slug}`}
+                className="group flex min-h-12 items-center justify-between gap-4 px-4 py-3 transition-colors hover:bg-surface focus-visible:-outline-offset-2 sm:px-6"
+              >
                 <span>
                   <span className="font-medium">{item.title}</span>
                   <span className="meta block">{item.subtitle}</span>
@@ -178,19 +202,28 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </ul>
       </aside>
 
-      <section aria-labelledby="cta-title" className="section">
+      <Band />
+
+      <section aria-labelledby="cta-title" className="px-4 py-8 text-center sm:px-6">
         <h2 id="cta-title" className="section-title">
           Working on something similar?
         </h2>
-        <p className="mt-1 max-w-[65ch] text-[0.9375rem] text-muted-foreground">
+        <p className="mx-auto mt-2 max-w-[60ch] text-[0.9375rem] text-muted-foreground">
           Interested in a role, internship, or collaboration? Reach out and let&apos;s discuss how I can help build reliable products, AI
           systems, and modern web applications.
         </p>
-        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
-          <a href={`mailto:${personalInfo.email}`} className="link">
+        <p className="mt-5 flex flex-wrap justify-center gap-3 text-sm font-medium">
+          <a
+            href={`mailto:${personalInfo.email}`}
+            className="inline-flex h-10 items-center rounded-full bg-foreground px-5 text-background transition-opacity hover:opacity-85"
+          >
             Email me
           </a>
-          <a href={personalInfo.cvPath} download className="link">
+          <a
+            href={personalInfo.cvPath}
+            download
+            className="inline-flex h-10 items-center rounded-full border border-border px-5 shadow-sm transition-colors hover:bg-surface"
+          >
             Download CV<span className="sr-only"> (PDF)</span>
           </a>
         </p>
