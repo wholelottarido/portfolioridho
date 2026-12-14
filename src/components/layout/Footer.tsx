@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="border-t border-white/60 bg-white/60 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 sm:px-6 lg:px-8 md:flex-row md:items-center md:justify-between">
-        <p className="text-sm text-slate-500">(c) 2026 Ridho Muhammad Dafi. Built with Next.js, TypeScript, and Tailwind CSS.</p>
+        <Link href="/" className="brand" aria-label="Home">rmd.</Link><p className="text-sm text-slate-500">(c) 2026 Ridho Muhammad Dafi. Built with Next.js, TypeScript, and Tailwind CSS.</p>
         <div className="flex flex-wrap gap-3 text-sm">
           {socialLinks.map((link) => {
             const icon = link.label === "Email" ? <Mail size={16} /> : <ExternalLink size={16} />;

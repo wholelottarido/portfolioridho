@@ -1,55 +1,32 @@
+﻿"use client";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { navLinks, personalInfo } from "@/lib/portfolio-data";
-
+const links = [["Work", "projects"], ["About", "about"], ["Experience", "experience"], ["Skills", "skills"]];
 export function Navbar() {
-  return (
-    <header className="sticky top-0 z-50 border-b border-white/70 bg-white/75 backdrop-blur-2xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="/" className="group inline-flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200 bg-white/80 text-sm font-semibold text-accent shadow-sm">
-            RD
-          </span>
-          <div>
-            <p className="text-sm font-semibold text-slate-900">{personalInfo.name}</p>
-            <p className="text-xs text-slate-500">{personalInfo.role}</p>
-          </div>
-        </Link>
-
-        <nav className="hidden items-center gap-2 md:flex" aria-label="Primary">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-full px-4 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-slate-900 hover:shadow-sm"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <details className="group md:hidden">
-          <summary className="list-none rounded-full border border-slate-200 bg-white/80 p-3 text-slate-700 shadow-sm transition hover:border-slate-300">
-            <span className="sr-only">Toggle menu</span>
-            <Menu size={18} className="group-open:hidden" />
-            <X size={18} className="hidden group-open:block" />
-          </summary>
-
-          <div className="absolute left-0 right-0 top-full border-b border-white/70 bg-white/90 backdrop-blur-2xl">
-            <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-xl px-4 py-3 text-sm text-slate-600 transition hover:bg-white hover:text-slate-900"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </details>
-      </div>
-    </header>
-  );
+  const [open, setOpen] = useState(false);
+  const [dark, setDark] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    let raf = 0;
+    const update = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+      const rect = ref.current?.firstElementChild?.getBoundingClientRect(); const y = rect ? rect.top + rect.height / 2 : 47;
+      setDark(Array.from(document.querySelectorAll('[data-header-dark]')).some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; }));
+    }); };
+    const escape = (e: KeyboardEvent) => { if(e.key === 'Escape') { setOpen(false); toggle.current?.focus(); } };
+    const close = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    ['scroll', 'resize', 'hashchange', 'pageshow', 'scene-theme'].forEach(e => window.addEventListener(e, update, {passive:true}));
+    document.addEventListener('keydown', escape); document.addEventListener('pointerdown', close); update();
+    const ro = new ResizeObserver(update); ro.observe(document.body);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); ['scroll', 'resize', 'hashchange', 'pageshow', 'scene-theme'].forEach(e => window.removeEventListener(e, update)); document.removeEventListener('keydown', escape); document.removeEventListener('pointerdown', close); };
+  }, []);
+  return <header ref={ref} className={`floating-header ${dark ? 'on-dark' : ''}`}>
+    <div className="glass-capsule"><Link href="/" className="brand" aria-label="Ridho Muhammad Dafi home">rmd<span>.</span></Link>
+      <nav className="desktop-nav" aria-label="Primary">{links.map(([label,id]) => <a key={id} href={`/#${id}`}>{label}</a>)}</nav>
+      <a href="/#contact" className="talk-link" onClick={() => setOpen(false)}>Let&apos;s talk <span aria-hidden>↗</span></a>
+      <button ref={toggle} className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? <X size={20}/> : <Menu size={20}/>}</button>
+    </div>
+    {open && <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation">{links.map(([label,id]) => <a key={id} href={`/#${id}`} onClick={() => setOpen(false)}>{label}</a>)}</nav>}
+  </header>;
 }

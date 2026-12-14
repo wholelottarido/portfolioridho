@@ -1,3 +1,5 @@
+import { ScrollStage } from "@/components/motion/ScrollStage";
+import { HeadingMotion } from "@/components/motion/HeadingMotion";
 import { ArrowRight, Download, Mail } from "lucide-react";
 import { personalInfo } from "@/lib/portfolio-data";
 import { Button } from "@/components/ui/Button";
@@ -5,16 +7,14 @@ import { SkillBadge } from "@/components/ui/SkillBadge";
 
 export function HeroSection() {
   return (
-    <section id="home" className="relative overflow-hidden">
-      <div className="absolute inset-0 -z-10 bg-radial-glow" />
+    <ScrollStage kind="hero">
+
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
         <div className="max-w-4xl space-y-5 sm:space-y-7">
           <p className="mb-4 inline-flex rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent shadow-sm backdrop-blur-xl">
             Fullstack & AI Developer
           </p>
-          <h1 className="max-w-4xl text-3xl font-semibold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-            {personalInfo.headline}
-          </h1>
+          <HeadingMotion as="h1" text={personalInfo.headline} className="max-w-4xl text-3xl font-semibold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl" />
           <p
             className="max-w-2xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8 lg:text-lg"
           >
@@ -59,6 +59,6 @@ export function HeroSection() {
           </div>
         </div>
       </div>
-    </section>
+    </ScrollStage>
   );
 }

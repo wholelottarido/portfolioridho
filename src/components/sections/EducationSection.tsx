@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function EducationSection() {
   return (
-    <section className="py-14">
+    <section id="education" className="py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading eyebrow="Education" title="Academic background and current focus." />
         <div className="mt-6 rounded-2xl border border-white/70 bg-white/70 p-6 shadow-soft backdrop-blur-xl">

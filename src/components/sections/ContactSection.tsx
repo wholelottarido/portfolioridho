@@ -1,3 +1,4 @@
+import { ContactCorners } from "@/components/motion/ContactCorners";
 import { ArrowRight, Download, Mail, MessageCircle, Phone } from "lucide-react";
 import { personalInfo, socialLinks } from "@/lib/portfolio-data";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -9,7 +10,7 @@ const whatsappHref = personalInfo.phone
 
 export function ContactSection() {
   return (
-    <section id="contact" className="scroll-mt-24 py-10 sm:py-14">
+    <section id="contact" data-header-dark="true" className="contact-section scroll-mt-24 py-10 sm:py-14"><ContactCorners/>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-[2rem] border border-white/70 bg-white/70 p-5 shadow-soft backdrop-blur-xl sm:p-8">
           <SectionHeading
