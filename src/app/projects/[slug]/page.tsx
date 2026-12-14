@@ -150,7 +150,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <section className="mt-4 rounded-[2rem] border border-white/70 bg-white/70 p-5 shadow-soft backdrop-blur-xl sm:mt-6 sm:p-8">
           <h2 className="text-2xl font-semibold text-slate-900">Contact CTA</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 sm:mt-3 sm:leading-7">
-            Interested in a role, internship, or collaboration? Reach out and let's discuss how I can help build reliable products, AI systems, and modern web applications.
+            Interested in a role, internship, or collaboration? Reach out and let&apos;s discuss how I can help build reliable products, AI systems, and modern web applications.
           </p>
           <div className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
             <Button href={`mailto:${personalInfo.email}`}>Email Me</Button>

@@ -84,8 +84,8 @@ export const personalInfo = {
 };
 
 export const navLinks: NavLink[] = [
-  { label: "Home", href: "#home" },
-  { label: "Projects", href: "#projects" },
+  // `#home` remains a valid anchor on the profile section; the monogram links home.
+  { label: "Work", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
