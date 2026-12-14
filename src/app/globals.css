@@ -143,6 +143,17 @@
     background-position: 7px 7px;
   }
 
+  /* Fine square grid, brightest in the middle and fading out towards the edges: a still texture
+     behind glass controls (filter, search) so their rims have something to bend. */
+  .grid-paper {
+    background-image:
+      radial-gradient(ellipse 70% 120% at 50% 50%, transparent 35%, var(--background) 100%),
+      linear-gradient(var(--divider) 1px, transparent 1px),
+      linear-gradient(90deg, var(--divider) 1px, transparent 1px);
+    background-size: 100% 100%, 16px 16px, 16px 16px;
+    background-position: center, center, center;
+  }
+
   /* Centred section heading, ruled underneath. */
   .section-heading {
     border-bottom: 1px solid var(--border);
@@ -367,6 +378,34 @@
   .tech-cell:nth-child(6n) .tech-tip { left: auto; right: 0.25rem; translate: 0 4px; }
   .tech-cell:nth-child(6n) .tech-tip::after { left: auto; right: 1.25rem; translate: 50% -50%; }
   :is(.tech-cell:nth-child(6n + 1), .tech-cell:nth-child(6n)):is(:hover, :focus-visible) .tech-tip { translate: 0 0; }
+}
+
+/* Click bloom: a soft monochrome gradient that spreads from the pointer on press.
+   Animated with the Web Animations API only (no DOM writes), and skipped by glass snapshots. */
+.click-bloom {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  overflow: hidden;
+}
+.click-bloom > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 320px;
+  height: 320px;
+  margin: -160px 0 0 -160px;
+  border-radius: 9999px;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 22%, transparent) 0%,
+    color-mix(in srgb, var(--foreground) 10%, transparent) 40%,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 62%,
+    transparent 70%
+  );
+  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {

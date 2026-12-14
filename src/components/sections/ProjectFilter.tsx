@@ -35,7 +35,7 @@ export function ProjectFilter({ options, heading, children }: ProjectFilterProps
 
   return (
     <>
-      <div className="flex flex-col gap-4 border-b border-divider px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="grid-paper flex flex-col gap-4 border-b border-divider px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         {heading}
         <div className="-mx-1 max-w-full overflow-x-auto px-1 py-1 [scrollbar-width:none]">
           {GlassFilterTabs && glassReady ? (

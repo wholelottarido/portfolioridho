@@ -27,6 +27,8 @@ export type Project = {
   websiteLinks?: { label: string; href: string }[];
   prototypeLinks?: { label: string; href: string }[];
   sourceLinks?: { label: string; href: string }[];
+  /** One short word shown as a glass badge on the project row (use on one project at most). */
+  badge?: string;
   embedUrl?: string;
   embedTitle?: string;
   architecture?: string;
@@ -134,6 +136,7 @@ export const projects: Project[] = [
     title: "Ratu AI",
     slug: "ratu-ai",
     category: "ai",
+    badge: "New",
     subtitle: "Enterprise AI Agent Platform for Mustika Ratu",
     role: "AI Developer",
     shortDescription:

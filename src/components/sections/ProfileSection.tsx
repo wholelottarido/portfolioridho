@@ -4,7 +4,8 @@ import { personalInfo, socialLinks } from "@/lib/portfolio-data";
 import { HeroBanner } from "@/components/sections/HeroBanner";
 import { LocalTime } from "@/components/ui/LocalTime";
 import { LinkTile } from "@/components/ui/LinkTile";
-import { ResumeButton } from "@/components/sections/GlassSurfaces";
+import { ResumeButton, WordBadge } from "@/components/sections/GlassSurfaces";
+import { SiteSearch } from "@/components/sections/SiteSearch";
 
 const icon = { size: 18, strokeWidth: 1.75, "aria-hidden": true } as const;
 const linkedIn = socialLinks.find((link) => link.label === "LinkedIn");
@@ -28,6 +29,7 @@ export function ProfileSection() {
   return (
     <>
       <HeroBanner />
+      <SiteSearch />
 
       <section id="home" aria-labelledby="home-title" className="bleed-t scroll-mt-16">
         <div className="grid md:grid-cols-[1fr_17rem]">
@@ -81,10 +83,7 @@ export function ProfileSection() {
                   rd<span className="text-muted-foreground">.</span>
                 </span>
               </span>
-              <span className="absolute -right-10 -top-4 whitespace-nowrap rounded-lg border border-border bg-background px-2 py-1 font-mono text-xs shadow-sm">
-                open to work
-                <span className="absolute -bottom-[5px] left-3 size-2 rotate-45 border-b border-r border-border bg-background" />
-              </span>
+              <WordBadge word="Open" className="absolute -right-3 top-1" />
             </div>
             <p className="max-w-[15rem] rounded-md bg-background px-2 py-1 text-center text-sm text-muted-foreground">{personalInfo.availability}</p>
             <ResumeButton href={personalInfo.cvPath} />

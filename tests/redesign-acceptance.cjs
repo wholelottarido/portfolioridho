@@ -43,7 +43,7 @@ const visibleRows = page => page.locator('#projects li[data-category]:visible').
   await check('filter: categories, All restores, live count', async () => {
     const radio = name => page.getByRole('radio', { name });
     // Glass is on by default and mounts after load + idle; wait for it so the swap cannot race the clicks.
-    if (process.env.EXPECT_GLASS !== '0') await page.locator('#projects [data-glass-host]').first().waitFor({ timeout: 20000 });
+    if (process.env.EXPECT_GLASS !== '0') await page.locator('#projects [data-glass-host]:has([role="radio"])').first().waitFor({ timeout: 20000 });
     await radio('AI & Automation').click();
     assert.equal(await visibleRows(page), 3);
     await radio('Web').click();
@@ -83,6 +83,16 @@ const visibleRows = page => page.locator('#projects li[data-category]:visible').
     await page.waitForTimeout(250);
     const tip = await page.evaluate(() => getComputedStyle(document.activeElement.querySelector('.tech-tip')).opacity);
     assert.equal(tip, '1');
+  });
+
+  await check('search: finds a project by name and Enter opens its case study', async () => {
+    const field = page.getByRole('combobox', { name: 'Search projects, experience and skills' });
+    await field.waitFor({ timeout: 20000 });
+    await field.fill('calm');
+    await page.getByRole('option', { name: /Calmify/ }).first().waitFor({ timeout: 5000 });
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**/projects/calmify');
+    await page.goto(base + '/', { waitUntil: 'networkidle' });
   });
 
   await check('theme: toggle cycles and persists across reload', async () => {

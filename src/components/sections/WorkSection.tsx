@@ -5,6 +5,7 @@ import { ProjectMark } from "@/components/ui/ProjectMark";
 import { Pills } from "@/components/ui/Pills";
 import { SectionFrame } from "@/components/ui/SectionFrame";
 import { ProjectFilter } from "@/components/sections/ProjectFilter";
+import { WordBadge } from "@/components/sections/GlassSurfaces";
 
 const categoryLabel = Object.fromEntries(projectCategories.map((c) => [c.value, c.label]));
 
@@ -16,16 +17,19 @@ function ProjectRow({ project }: { project: Project }) {
     >
       <ProjectMark title={project.title} />
       <div className="min-w-0">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 className="text-lg font-semibold leading-snug tracking-tight">
-            {/* Stretched link: the whole block is the click target, with one link in the accessibility tree. */}
-            <Link
-              href={`/projects/${project.slug}`}
-              className="rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-has-[:focus-visible]:outline-2 group-has-[:focus-visible]:-outline-offset-2 group-has-[:focus-visible]:outline-focus"
-            >
-              {project.title}
-            </Link>
-          </h3>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <div className="flex items-center gap-2.5">
+            <h3 className="text-lg font-semibold leading-snug tracking-tight">
+              {/* Stretched link: the whole block is the click target, with one link in the accessibility tree. */}
+              <Link
+                href={`/projects/${project.slug}`}
+                className="rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-has-[:focus-visible]:outline-2 group-has-[:focus-visible]:-outline-offset-2 group-has-[:focus-visible]:outline-focus"
+              >
+                {project.title}
+              </Link>
+            </h3>
+            {project.badge ? <WordBadge word={project.badge} /> : null}
+          </div>
           <p className="meta">
             <span className="sr-only">Category: </span>
             {categoryLabel[project.category]}
@@ -65,7 +69,7 @@ export function WorkSection() {
     <SectionFrame id="projects" title="Projects" count={projects.length}>
       <ProjectFilter
         options={options}
-        heading={<p className="text-sm text-muted-foreground">Case studies in AI systems, web applications and product design.</p>}
+        heading={<p className="w-fit rounded-md bg-background px-2 py-1 text-sm text-muted-foreground">Case studies in AI systems, web applications and product design.</p>}
       >
         <ol>
           {projects.map((project) => (

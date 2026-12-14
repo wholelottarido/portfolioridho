@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ClickBloom } from "@/components/layout/ClickBloom";
 import { themeInitScript } from "@/lib/theme";
 import { personalInfo } from "@/lib/portfolio-data";
 
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <Navbar />
         <main id="main-content">{children}</main>
         <Footer />
+        <ClickBloom />
       </body>
     </html>
   );

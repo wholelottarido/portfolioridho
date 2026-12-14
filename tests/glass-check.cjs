@@ -34,6 +34,8 @@ async function run(label, extraArgs, scheme) {
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto(base + '/#projects', { waitUntil: 'networkidle' });
+  // Glass mounts after load + idle and replaces the CSS control; wait so the swap cannot race the test.
+  await page.locator('#projects [data-glass-host]:has([role="radio"])').first().waitFor({ timeout: 20000 });
   const group = page.getByRole('radiogroup', { name: 'Filter projects by category' });
   await group.scrollIntoViewIfNeeded();
   await page.waitForTimeout(600);

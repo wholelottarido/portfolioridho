@@ -8,6 +8,7 @@ import { useAfterLoadIdle } from "@/lib/use-after-load-idle";
 // Separate chunks, requested only when glass is on and the page is idle.
 const GlassMonogramInner = LIQUID_GLASS ? lazy(() => import("@/components/sections/GlassMonogramInner")) : null;
 const GlassResumeInner = LIQUID_GLASS ? lazy(() => import("@/components/sections/GlassResumeInner")) : null;
+const GlassBadgeInner = LIQUID_GLASS ? lazy(() => import("@/components/sections/GlassBadgeInner")) : null;
 
 function Deferred({ glass, fallback }: { glass: ReactNode; fallback: ReactNode }) {
   const ready = useAfterLoadIdle(LIQUID_GLASS);
@@ -54,6 +55,27 @@ export function ResumeButton({ href }: { href: string }) {
         </a>
       }
       glass={GlassResumeInner ? <GlassResumeInner href={href}>{label}</GlassResumeInner> : null}
+    />
+  );
+}
+
+/**
+ * One short word as a Liquid Glass badge (text flows through the lens; still under reduced motion).
+ * Upstream: one badge per view, never for status that must be read at a glance, so the page uses
+ * two, far apart, and the same fact is always also written in plain text nearby.
+ * `className` positions it; its positioned parent's hover speeds the flow up.
+ */
+export function WordBadge({ word, className = "" }: { word: string; className?: string }) {
+  return (
+    <Deferred
+      fallback={
+        <span
+          className={`inline-flex h-[22px] w-16 items-center justify-center rounded-full bg-foreground text-xs font-semibold leading-none text-background ${className}`}
+        >
+          {word}
+        </span>
+      }
+      glass={GlassBadgeInner ? <GlassBadgeInner word={word} className={className} /> : null}
     />
   );
 }
