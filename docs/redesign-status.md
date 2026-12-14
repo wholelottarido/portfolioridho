@@ -2,10 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Working branch | `redesign/liquid-minimalism` (local only, not pushed) |
+| Working branch | `redesign/liquid-minimalism`, pushed to `origin` on 14 Dec 2026 at the owner's request (`09f5ce1`) |
 | Base | `main` @ `fea02a728573d34102c65457dcc034c0c82fadbc` |
 | Production branch | `main` (remote default; Vercel production branch not verifiable from repo) |
-| Push / PR / preview | None. Requires owner authorization. |
+| Push / PR / preview | Branch pushed (no force). No PR opened, nothing merged, `main` unchanged at `fea02a7`. A Vercel preview, if branch previews are enabled, is built by Vercel from the push; not verified here. |
 
 ## Phases
 
