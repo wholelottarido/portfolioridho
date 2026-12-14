@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
-import { Briefcase, Clock, Code, Download, Github, GraduationCap, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Briefcase, Clock, Code, Github, GraduationCap, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { personalInfo, socialLinks } from "@/lib/portfolio-data";
 import { HeroBanner } from "@/components/sections/HeroBanner";
 import { LocalTime } from "@/components/ui/LocalTime";
 import { LinkTile } from "@/components/ui/LinkTile";
+import { ResumeButton } from "@/components/sections/GlassSurfaces";
 
 const icon = { size: 18, strokeWidth: 1.75, "aria-hidden": true } as const;
 const linkedIn = socialLinks.find((link) => link.label === "LinkedIn");
@@ -72,10 +73,10 @@ export function ProfileSection() {
           </div>
 
           {/* Monogram portrait and résumé download. */}
-          <div className="flex flex-col items-center justify-center gap-6 border-t border-border px-4 py-8 md:border-l md:border-t-0">
+          <div className="dots flex flex-col items-center justify-center gap-6 border-t border-border px-4 py-8 md:border-l md:border-t-0">
             <div className="relative" aria-hidden="true">
               <span className="ring-turn absolute -inset-3 rounded-full border border-dashed border-border" />
-              <span className="hatch flex size-36 items-center justify-center rounded-full border border-border font-mono text-4xl font-semibold tracking-tight">
+              <span className="hatch flex size-36 items-center justify-center rounded-full border border-border bg-background font-mono text-4xl font-semibold tracking-tight">
                 <span className="rounded-md bg-background px-1.5">
                   rd<span className="text-muted-foreground">.</span>
                 </span>
@@ -85,16 +86,8 @@ export function ProfileSection() {
                 <span className="absolute -bottom-[5px] left-3 size-2 rotate-45 border-b border-r border-border bg-background" />
               </span>
             </div>
-            <p className="text-center text-sm text-muted-foreground">{personalInfo.availability}</p>
-            <a
-              href={personalInfo.cvPath}
-              download
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-background px-5 text-sm font-medium shadow-sm transition-colors hover:bg-surface"
-            >
-              <Download size={16} strokeWidth={1.75} aria-hidden="true" />
-              Resume
-              <span className="sr-only"> (PDF download)</span>
-            </a>
+            <p className="max-w-[15rem] rounded-md bg-background px-2 py-1 text-center text-sm text-muted-foreground">{personalInfo.availability}</p>
+            <ResumeButton href={personalInfo.cvPath} />
           </div>
         </div>
 

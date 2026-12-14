@@ -1,8 +1,9 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
+import { lazy, Suspense, useState, type ReactNode } from "react";
 import { FilterTabs } from "@/components/sections/FilterTabs";
-import { LIQUID_GLASS_FILTER } from "@/lib/features";
+import { LIQUID_GLASS } from "@/lib/features";
+import { useAfterLoadIdle } from "@/lib/use-after-load-idle";
 
 export type FilterOption = { value: string; label: string; count: number };
 
@@ -13,35 +14,8 @@ type ProjectFilterProps = {
 };
 
 // The glass control is a separate chunk, requested only when the flag is on.
-// `LIQUID_GLASS_FILTER` is a build-time constant, so when it is off this import is never reached.
-const GlassFilterTabs = LIQUID_GLASS_FILTER ? lazy(() => import("@/components/sections/GlassFilterTabs")) : null;
-
-/** True once the page has loaded and the browser is idle, so the lens shader compile does not delay first paint. */
-function useAfterLoadIdle(enabled: boolean) {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    if (!enabled) return;
-    let idleId: number | undefined;
-    let timeoutId: number | undefined;
-    const schedule = () => {
-      if (typeof window.requestIdleCallback === "function") {
-        idleId = window.requestIdleCallback(() => setReady(true), { timeout: 2500 });
-      } else {
-        timeoutId = window.setTimeout(() => setReady(true), 300);
-      }
-    };
-    if (document.readyState === "complete") schedule();
-    else window.addEventListener("load", schedule, { once: true });
-    return () => {
-      window.removeEventListener("load", schedule);
-      if (idleId !== undefined) window.cancelIdleCallback(idleId);
-      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
-    };
-  }, [enabled]);
-
-  return ready;
-}
+// `LIQUID_GLASS` is a build-time constant, so when it is off this import is never reached.
+const GlassFilterTabs = LIQUID_GLASS ? lazy(() => import("@/components/sections/GlassFilterTabs")) : null;
 
 /**
  * Category filter. Rows are server-rendered children; the selected value is

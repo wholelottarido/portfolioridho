@@ -1,3 +1,5 @@
+import { BannerMonogram } from "@/components/sections/GlassSurfaces";
+
 /**
  * Decorative banner: construction lines, a dial and the "rd." monogram.
  * Original geometry (no third-party marks); hidden from assistive technology.
@@ -69,9 +71,7 @@ export function HeroBanner() {
         ))}
       </svg>
 
-      <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-mono text-2xl font-semibold tracking-tight sm:text-3xl">
-        rd<span className="text-muted-foreground">.</span>
-      </span>
+      <BannerMonogram />
       <span className="meta absolute left-4 top-3 sm:left-6">rd. / portfolio</span>
       <span className="meta absolute bottom-4 right-4 sm:right-6">JKT · UTC+7</span>
     </div>
