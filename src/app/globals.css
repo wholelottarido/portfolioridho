@@ -158,6 +158,25 @@
     );
   }
 
+  /* Disclosure marker for <details> summaries. */
+  .disclosure > summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  .disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+  .disclosure > summary::before {
+    content: "+";
+    display: inline-block;
+    width: 1ch;
+    margin-right: 0.5rem;
+    font-family: var(--font-mono);
+  }
+  .disclosure[open] > summary::before {
+    content: "−";
+  }
+
   .skip-link {
     position: fixed;
     left: 1rem;
@@ -172,6 +191,14 @@
   .skip-link:focus {
     top: 1rem;
   }
+}
+
+/* Project filter: rows stay in the DOM; only the selected category is shown.
+   Unlayered on purpose so it beats layout utilities such as `grid`. */
+[data-filter="ai"] [data-category]:not([data-category="ai"]),
+[data-filter="web"] [data-category]:not([data-category="web"]),
+[data-filter="design"] [data-category]:not([data-category="design"]) {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

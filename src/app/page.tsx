@@ -1,25 +1,21 @@
-import { HeroSection } from "@/components/sections/HeroSection";
-import { FeaturedProjectsSection } from "@/components/sections/FeaturedProjectsSection";
+import { ProfileSection } from "@/components/sections/ProfileSection";
+import { WorkSection } from "@/components/sections/WorkSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
-import { EducationSection } from "@/components/sections/EducationSection";
-import { OrganizationSection } from "@/components/sections/OrganizationSection";
-import { PatentSection } from "@/components/sections/PatentSection";
+import { CredentialsSection } from "@/components/sections/CredentialsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export default function HomePage() {
   return (
-    <>
-      <HeroSection />
-      <FeaturedProjectsSection />
+    <div className="frame frame-ruled">
+      <ProfileSection />
+      <WorkSection />
       <AboutSection />
       <ExperienceSection />
       <SkillsSection />
-      <EducationSection />
-      <OrganizationSection />
-      <PatentSection />
+      <CredentialsSection />
       <ContactSection />
-    </>
+    </div>
   );
 }

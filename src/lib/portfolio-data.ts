@@ -3,9 +3,19 @@ export type NavLink = {
   href: string;
 };
 
+export type ProjectCategory = "ai" | "web" | "design";
+
+export const projectCategories: { value: ProjectCategory; label: string }[] = [
+  { value: "ai", label: "AI & Automation" },
+  { value: "web", label: "Web" },
+  { value: "design", label: "Design" }
+];
+
 export type Project = {
   title: string;
   slug: string;
+  /** Filter category; mirrors the category column in REQUIREMENTS.md §3. */
+  category: ProjectCategory;
   subtitle: string;
   role: string;
   shortDescription: string;
@@ -96,6 +106,7 @@ export const projects: Project[] = [
   {
     title: "DARSI Nurse",
     slug: "darsi-nurse",
+    category: "ai",
     subtitle: "Digital Assistant for Rumah Sakit Islam Supporting Nurse",
     role: "Project Leader, AI Researcher, Fullstack Developer",
     shortDescription:
@@ -163,6 +174,7 @@ export const projects: Project[] = [
   {
     title: "SapaDARSI & SapaBidan",
     slug: "sapadarsi-sapabidan",
+    category: "ai",
     subtitle: "AI Healthcare Consultation Platform",
     role: "Fullstack Developer, AI Workflow Developer",
     shortDescription:
@@ -238,6 +250,7 @@ export const projects: Project[] = [
   {
     title: "Abadi Jaya Film",
     slug: "abadi-jaya-film",
+    category: "web",
     subtitle: "Corporate Web Application",
     role: "Fullstack Web Developer",
     shortDescription:
@@ -269,6 +282,7 @@ export const projects: Project[] = [
   {
     title: "Calmify",
     slug: "calmify",
+    category: "design",
     subtitle: "Mobile App UI Design",
     role: "UI/UX Designer",
     shortDescription:
@@ -307,6 +321,7 @@ export const projects: Project[] = [
   {
     title: "Kaki Lima",
     slug: "kaki-lima",
+    category: "design",
     subtitle: "Mobile App UI Design",
     role: "UI/UX Designer",
     shortDescription:
