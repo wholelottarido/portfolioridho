@@ -267,6 +267,75 @@ export const projects: Project[] = [
     ]
   },
   {
+    title: "HIPMI Beyond the Court",
+    slug: "hipmi-beyond-the-court",
+    category: "web",
+    subtitle: "Event Management Platform for Novara & HIPMI PT UNJ",
+    role: "Full-Stack Web Developer",
+    shortDescription:
+      "A full-stack event management platform for padel tournaments and fun matches, covering registration, payment verification, automated QR ticket delivery, and attendance tracking.",
+    fullDescription:
+      "HIPMI Beyond the Court was developed for Novara and HIPMI PT UNJ. It supports individual and team registration for padel tournaments and fun matches, from sign-up and payment verification to QR-based attendance.",
+    features: [
+      "Individual and team registration",
+      "Transaction-based quota management",
+      "Payment proof uploads with administrative approval",
+      "Automated QR code ticket delivery via email",
+      "QR-based attendance tracking with duplicate check-in prevention",
+      "Role-based access control (RBAC)",
+      "Administrative dashboard for participants, payments, and attendance",
+      "Financial reporting with CSV export"
+    ],
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Zod",
+      "Nodemailer",
+      "Vitest",
+      "EasyPanel"
+    ],
+    websiteLinks: [{ label: "Live Website", href: "https://beyondthecourt.cloud/" }],
+    sourceLinks: [{ label: "GitHub Repository", href: "https://github.com/wholelottarido/novara-hipmi" }],
+    caseStudySections: [
+      {
+        title: "Monorepo Structure",
+        content:
+          "A monorepo architecture separates the frontend, backend, and shared API contracts to improve maintainability and type consistency."
+      },
+      {
+        title: "Quota Management",
+        content:
+          "Quotas are managed in database transactions using PostgreSQL row-level locking, which prevents overbooking during concurrent registrations."
+      },
+      {
+        title: "Payment & Ticketing",
+        content:
+          "Participants upload payment proof, administrators approve it, and a QR code ticket is then delivered automatically via email."
+      },
+      {
+        title: "Attendance & Administration",
+        content:
+          "QR-based attendance tracking prevents duplicate check-ins. Administrators manage participants, payments, attendance, and financial reports with CSV export, under role-based access control."
+      },
+      {
+        title: "Testing",
+        content:
+          "Unit and integration tests with Vitest and Supertest validate the registration, payment, authentication, and ticketing workflows."
+      },
+      {
+        title: "Deployment",
+        content:
+          "The application is deployed and managed on a Linux VPS using EasyPanel, with separate development and production database environments."
+      }
+    ]
+  },
+  {
     title: "SapaDARSI & SapaBidan",
     slug: "sapadarsi-sapabidan",
     category: "ai",
@@ -310,7 +379,7 @@ export const projects: Project[] = [
     ],
     demoLinks: [
       { label: "SapaDARSI Demo", href: "https://youtu.be/Qm7o2pf02no" },
-      { label: "SapaBidan Demo", href: "https://youtu.be/l5EpjDPgvjk" }
+      { label: "SapaBidan Demo", href: "https://youtu.be/MUWwq-IfSbs" }
     ],
     architecture:
       "Patient -> Consultation Chat -> Next.js API Routes -> AI Workflow -> PostgreSQL -> Staff Monitoring / Telegram Approval / Pharmacy Workflow",
@@ -456,17 +525,20 @@ export const projects: Project[] = [
 
 export const experiences: Experience[] = [
   {
-    title: "Full-stack Web Developer",
-    company: "Freelance / Independent Project",
+    title: "Full-Stack Web Developer",
+    company: "Freelance & Independent Projects",
     period: "2023 - Present",
     type: "Freelance",
     description: "Developed full-stack web applications, corporate websites, and mobile app UI design projects.",
     highlights: [
-      "Architected and engineered a full-stack corporate web application for Abadi Jaya Film, implementing a custom-built warranty validation engine with optimized database querying for real-time tracking.",
-      "Developed Rent-A-Top, a scalable rental platform utilizing complex state management and modular component architecture to streamline the user booking lifecycle.",
-      "Built and deployed HobiKita, a responsive lifestyle web application leveraging optimized build pipelines and CI/CD workflows via GitHub Pages for high-availability access."
+      "Developed HIPMI Beyond the Court for Novara and HIPMI PT UNJ, a full-stack event management platform using Next.js, TypeScript, Express.js, Prisma ORM, and PostgreSQL, supporting tournament registration, payment verification, automated QR ticket delivery, and attendance tracking.",
+      "Implemented role-based access control, transaction-safe quota management, QR code validation, and an administrative dashboard with financial reporting and CSV export capabilities.",
+      "Deployed and managed web applications on a Linux VPS using EasyPanel, configuring separate development and production databases.",
+      "Developed a corporate web application for Abadi Jaya Film, implementing a custom warranty validation system with optimized database queries for real-time tracking.",
+      "Built Rent-A-Top, a laptop rental platform featuring modular components, state management, and an integrated booking workflow.",
+      "Developed and deployed HobiKita, a responsive lifestyle web application with automated CI/CD workflows through GitHub Pages."
     ],
-    tags: ["Next.js", "TypeScript", "REST API", "GitHub Pages"]
+    tags: ["Next.js", "TypeScript", "Express.js", "Prisma ORM", "PostgreSQL", "EasyPanel", "GitHub Pages"]
   },
   {
     title: "AI Developer",

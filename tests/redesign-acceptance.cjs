@@ -5,7 +5,7 @@ const { chromium } = require('@playwright/test');
 const { browserOptions } = require('./browser-options.cjs');
 
 const base = process.argv[2] || 'http://127.0.0.1:3000';
-const slugs = ['ratu-ai', 'darsi-nurse', 'sapadarsi-sapabidan', 'abadi-jaya-film', 'calmify', 'kaki-lima'];
+const slugs = ['ratu-ai', 'darsi-nurse', 'hipmi-beyond-the-court', 'sapadarsi-sapabidan', 'abadi-jaya-film', 'calmify', 'kaki-lima'];
 const results = [];
 async function check(name, fn) {
   try { await fn(); results.push(['PASS', name]); }
@@ -35,8 +35,8 @@ const visibleRows = page => page.locator('#projects li[data-category]:visible').
     }
   });
 
-  await check('six projects, no duplicate rows, each links to its case study', async () => {
-    assert.equal(await page.locator('#projects li[data-category]').count(), 6);
+  await check('seven projects, no duplicate rows, each links to its case study', async () => {
+    assert.equal(await page.locator('#projects li[data-category]').count(), 7);
     for (const slug of slugs) assert.equal(await page.locator(`#projects a[href="/projects/${slug}"]`).count(), 1, slug);
   });
 
@@ -47,12 +47,12 @@ const visibleRows = page => page.locator('#projects li[data-category]:visible').
     await radio('AI & Automation').click();
     assert.equal(await visibleRows(page), 3);
     await radio('Web').click();
-    assert.equal(await visibleRows(page), 1);
+    assert.equal(await visibleRows(page), 2);
     await radio('Design').click();
     assert.equal(await visibleRows(page), 2);
     assert.match(await page.locator('#projects [aria-live]').innerText(), /2 projects shown/);
     await radio('All').click();
-    assert.equal(await visibleRows(page), 6);
+    assert.equal(await visibleRows(page), 7);
   });
 
   await check('filter: keyboard arrows move selection and focus', async () => {
@@ -66,7 +66,7 @@ const visibleRows = page => page.locator('#projects li[data-category]:visible').
     await page.keyboard.press('ArrowLeft');
     assert.equal(await page.getByRole('radio', { name: 'Design' }).getAttribute('aria-checked'), 'true');
     await page.keyboard.press('ArrowRight');
-    assert.equal(await visibleRows(page), 6);
+    assert.equal(await visibleRows(page), 7);
     assert.equal(await page.locator('#projects [role="radio"][tabindex="0"]').count(), 1, 'single tab stop');
   });
 
@@ -156,7 +156,7 @@ const visibleRows = page => page.locator('#projects li[data-category]:visible').
     const noJs = await browser.newContext({ javaScriptEnabled: false });
     const p = await noJs.newPage();
     await p.goto(base + '/');
-    assert.equal(await p.locator('#projects li[data-category]:visible').count(), 6);
+    assert.equal(await p.locator('#projects li[data-category]:visible').count(), 7);
     await noJs.close();
   });
 
@@ -165,7 +165,7 @@ const visibleRows = page => page.locator('#projects li[data-category]:visible').
     const p = await reduced.newPage();
     await p.goto(base + '/', { waitUntil: 'networkidle' });
     await p.getByRole('radio', { name: 'Web' }).click();
-    assert.equal(await visibleRows(p), 1);
+    assert.equal(await visibleRows(p), 2);
     await reduced.close();
   });
 

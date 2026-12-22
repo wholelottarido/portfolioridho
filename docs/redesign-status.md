@@ -2,10 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Working branch | `redesign/liquid-minimalism`, pushed to `origin` on 14 Dec 2026 at the owner's request (`09f5ce1`) |
+| Working branch | `redesign/liquid-minimalism`, first pushed to `origin` on 14 Dec 2026 at the owner's request |
 | Base | `main` @ `fea02a728573d34102c65457dcc034c0c82fadbc` |
-| Production branch | `main` (remote default; Vercel production branch not verifiable from repo) |
-| Push / PR / preview | Branch pushed (no force). No PR opened, nothing merged, `main` unchanged at `fea02a7`. A Vercel preview, if branch previews are enabled, is built by Vercel from the push; not verified here. |
+| Production branch | `main`, deployed by Vercel to https://portfolioridho-sandy.vercel.app |
+| Push / PR / preview | `main` was fast-forwarded from `fea02a7` to `8491edd` on 22 Dec 2026 with the owner's approval and deployed by Vercel (live site checked: all routes 200, acceptance 15/15, contrast 14/14). No PR was opened. Phase 9 is committed on the redesign branch only; publishing it needs a new approval. |
 
 ## Phases
 
@@ -20,6 +20,7 @@
 | 6 — More glass (14 Dec 2026) | Done locally | Owner approved two more surfaces. **Banner monogram:** `GlassCard` (clear, no frost, light tint, stronger bend) over the dial, rim on the dashed ring; static backdrop, so no `live`. **Resume button:** `GlassButton` (`asChild` on the real download link, `pull` off) over a new fine dot-grid panel (`.dots`) so the bend is visible. `glass-button.tsx` written verbatim from registry `r/button.json`; its shared files (`engine.ts`, `glass-layer.tsx`, `dom-snapshot.ts`) are byte-identical to the vendored copies. All glass surfaces use one shared WebGL2 context and mount after load + idle via `src/lib/use-after-load-idle.ts`; the flag is now `LIQUID_GLASS`. Navbar, tooltips and contact tiles stay solid (DESIGN §4). |
 | 7 — Badge, search, grid, click bloom (14 Dec 2026) | Done locally | Read the official `docs/badge.md`, `docs/search.md`, `docs/layout.md` and `llms.txt`. **Badge:** upstream says GlassBadge is for one short word, *not* for several on one screen and *not* for status that must be read at a glance (the text moves). So the tech pills, the "Current" marker and the patent status stay plain text, and two badges are used, far apart: "Open" on the portrait (the availability sentence below says it in full) and "New" on Ratu AI. Monochrome, still under reduced motion, CSS marquee without WebGL. **Search:** GlassSearch strip under the banner over a fading square grid; four layers built from the CV data (Projects; Experience incl. organisation, education and patent; Tech Stack; Go to: sections, CV, email, LinkedIn, GitHub). Choosing a result opens the case study, scrolls to the section, downloads the CV or opens the profile in a new tab. Combobox/listbox from UI SDK Command; hidden without JS or with glass off. **Grid:** the same fading grid (`.grid-paper`) behind the project filter. **Click bloom:** a soft monochrome radial gradient spreads from the pointer on press (`ClickBloom` in the layout): a fixed pool of four spans animated with the Web Animations API (no DOM writes per click), `data-glass-skip` so glass snapshots ignore it, off under reduced motion. `glass-badge.tsx` and `glass-search.tsx` vendored verbatim (no network calls, eval or external URLs in either). |
 | 8 — Owner banner art, colourful click bloom (14 Dec 2026) | Done locally | **Banner:** the owner's `public/banner light.png` / `banner dark.png` (2172×724, ~3 MB each) converted with sharp to WebP at 1086 and 2172 px (`public/banner/`, 42–183 KB) and used as a theme-specific CSS background (`.hero-art`, `image-set` 1x/2x, aspect 3:1), so only the active theme's image downloads (verified: one request per theme). The SVG construction banner and the glass monogram lens were removed (the artwork has its own "rd."), leaving five glass surfaces. The original PNGs are left untouched and uncommitted. **Click bloom:** at the owner's request now colourful, shapeless and faint: three blurred, irregular colour blots per press drift apart and fade (peak opacity 0.22–0.34; multiply blend on light, screen on dark). This overrides DESIGN.md's monochrome rule for this effect only. |
+| 9 — CV update (22 Dec 2026) | Done locally | `public/cv.pdf` replaced with the owner's new CV. **New project** HIPMI Beyond the Court (`/projects/hipmi-beyond-the-court`, Web, third as on the CV) with its website and public repository; text only from the CV. **Freelance entry:** title, company and all six bullets as on the new CV. **SapaBidan demo** now links to its own video (`MUWwq-IfSbs`) instead of the DARSI Nurse one. Everything else on the CV is unchanged. |
 
 ## Verification log
 
@@ -52,6 +53,7 @@
 | 7 | Cold first visit (3 runs, same method as phase 6) | Visit 1: 12.2 s, 7.4 + 1.3 s, 7.0 + 1.6 s of long tasks. Warm visits and after a restart: none over 0.3 s, **except one run where visit 3 also froze for 10.4 s**; not reproduced in two further runs and the cause is not identified (a shader variant compiled late, possibly by the search field, is a guess). |
 | 8 | `tsc`, `eslint`, verify build, acceptance, screens, contrast | Pass (15/15, 0 px overflow, no console errors, 14/14) |
 | 8 | `node tests/glass-check.cjs` | 3 of 4 runs passed; one run failed on a console-error assertion whose message was not captured, and was not reproduced in the next three runs |
+| 9 | `tsc`, `eslint`, verify build, acceptance, screens, contrast, glass | Pass (15/15 with 7 projects and filter counts 7/3/2/2; 0 px overflow; 14/14; glass with and without WebGL). New website, repository and video links checked by hand: all public and correct. |
 
 Known glass limitations: the focus ring on the tabs is upstream's blue `#3291FF` (vendored, not edited), not the neutral `--focus` token. Contrast is measured on the resting CSS pill; the lens over a label is transient, during the ~300 ms travel. Real mobile GPUs, Safari and Firefox were not tested.
 
@@ -67,16 +69,16 @@ Default build (`NEXT_DIST_DIR=.next-verify npm run build`, served with `next sta
 |---|---|
 | Install / build / typecheck | Pass: `npm install` (lockfile updated deliberately), build of 10 static pages, `tsc --noEmit` clean. Not re-run as `npm ci` from scratch on the final lockfile. |
 | Lint | Pass, 0 problems (`eslint .`; vendored glass and Node test scripts ignored) |
-| Home + each case study | Pass: all 6 routes 200, one h1 each, breadcrumb back link, browser back works |
+| Home + each case study | Pass: home and all 7 case studies 200, one h1 each, breadcrumb back link, browser back works |
 | CV + demo + socials | `/cv.pdf` 200 `application/pdf`. All `target=_blank` links have `rel=noopener`. External destinations (YouTube, Figma, LinkedIn, GitHub, abadijayafilm.com) were not fetched; hrefs are unchanged from main. |
-| Category filter | Pass: counts 6/3/1/2, All restores, live region, keyboard (arrows, wrap and single tab stop tested; Home/End implemented in the CSS control but not covered by the test), no duplicate rows, all rows visible without JS |
+| Category filter | Pass: counts 7/3/2/2, All restores, live region, keyboard (arrows, wrap and single tab stop tested; Home/End implemented in the CSS control but not covered by the test), no duplicate rows, all rows visible without JS |
 | Theme | Pass: system → light → dark cycle, persists across reload, system clears storage; no hydration errors in console. The "unreadable flash" check is by inspection of the pre-paint script, not a measured frame capture. |
 | Responsive | Pass: 0 px overflow at 320/375/390/768/1024/1440, light and dark |
 | Glass enabled / disabled | Glass build: 1 real WebGL2 context and visible refraction (`artifacts/redesign/glass/sheet.png`); with WebGL disabled, 0 contexts and identical behaviour. Default build (since Phase 5): glass on, mounted after load + idle. Lighthouse was not re-run after Phase 5; expect TBT close to the session A glass row on a cold shader cache. |
 | Reduced motion | Pass: filter works, no transforms (global reduced-motion rule) |
 | Accessibility | Skip link first, landmarks, one h1, labelled radiogroup, menu Escape + focus return, `<details>` disclosures, 14/14 contrast ≥ 4.5:1 in both themes, Lighthouse a11y 100. No screen-reader (NVDA/VoiceOver) session was run. |
-| Regression | All 5 original case studies (plus Ratu AI), all main anchors (`#home #projects #about #experience #skills #contact`, plus `#education`), CV, demo/prototype links and the Figma embeds kept. New anchors: `#organization`, `#patent`, `#credentials`. |
-| Git isolation | Branch `redesign/liquid-minimalism`, base `fea02a7`; `main` untouched (still `fea02a7`), nothing pushed |
+| Regression | All 5 original case studies (plus Ratu AI and HIPMI Beyond the Court), all main anchors (`#home #projects #about #experience #skills #contact`, plus `#education`), CV, demo/prototype links and the Figma embeds kept. New anchors: `#organization`, `#patent`, `#credentials`. |
+| Git isolation | All work on `redesign/liquid-minimalism`, base `fea02a7`; `main` changed only by the approved fast-forward to `8491edd` |
 
 Screenshots (git-ignored): `artifacts/redesign/baseline/` (main) and `artifacts/redesign/after/` (default build), same script and viewports.
 
@@ -97,10 +99,10 @@ Lighthouse 12, default mobile preset (simulated throttling), Chrome headless on 
 
 ## Open decisions for the owner
 
-Resolved on 14 Dec 2026: CV file (newer CV published at `/cv.pdf`), Liquid Glass (on by default), SapaBidan demo link (the CV gives the same link as DARSI Nurse), profile facts (taken from the CV), canonical URL (the CV's `portfolioridho-sandy.vercel.app`), Ratu AI publication (listed on the owner's CV, public repository).
+Resolved on 14 Dec 2026: CV file (newer CV published at `/cv.pdf`), Liquid Glass (on by default), SapaBidan demo link (own video since the 22 Dec 2026 CV), profile facts (taken from the CV), canonical URL (the CV's `portfolioridho-sandy.vercel.app`), Ratu AI publication (listed on the owner's CV, public repository).
 
 1. **Phone number.** `showPublicPhone: true` publishes a personal number (it is also on the CV). Keep it public?
-2. **Vercel.** Confirm that the production branch is `main` and whether branch previews are enabled.
+2. **Vercel.** Production deploys from `main` (confirmed 22 Dec 2026). Whether branch previews are enabled is not verified.
 3. **OG image / sitemap / robots.** No OG image exists yet; a sitemap and robots file can be added now that the domain is known.
 4. **`framer-motion`** is unused (kept to avoid unrequested manifest churn); it can be removed.
-5. **Optional P1 items not built:** command palette (FR-09), `/projects` and `/about` pages, Novara and LLM Inference Gateway (not on the CV).
+5. **Optional P1 items not built:** command palette (FR-09), `/projects` and `/about` pages, LLM Inference Gateway (not on the CV).
