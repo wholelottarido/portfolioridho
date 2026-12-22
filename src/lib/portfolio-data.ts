@@ -27,6 +27,8 @@ export type Project = {
   websiteLinks?: { label: string; href: string }[];
   prototypeLinks?: { label: string; href: string }[];
   sourceLinks?: { label: string; href: string }[];
+  /** Real captures of the product (live site, local run or demo video), in public/projects. The first one is the row thumbnail. */
+  snapshots?: { src: string; width: number; height: number; alt: string; caption: string }[];
   /** One short word shown as a glass badge on the project row (use on one project at most). */
   badge?: string;
   embedUrl?: string;
@@ -170,6 +172,22 @@ export const projects: Project[] = [
       "REST API"
     ],
     sourceLinks: [{ label: "GitHub Repository", href: "https://github.com/wholelottarido/ai-agent-mustikaratu" }],
+    snapshots: [
+      {
+        src: "/projects/ratu-ai-chat.webp",
+        width: 1440,
+        height: 900,
+        alt: "Ratu AI chat screen for the Marketing assistant with four suggested questions and a message box.",
+        caption: "Department assistant, run locally with a demo account and no company data."
+      },
+      {
+        src: "/projects/ratu-ai-login.webp",
+        width: 1440,
+        height: 900,
+        alt: "Ratu AI sign-in card with portal and company account tabs.",
+        caption: "Sign-in with a portal or company account."
+      }
+    ],
     caseStudySections: [
       {
         title: "Overview",
@@ -236,8 +254,25 @@ export const projects: Project[] = [
     result:
       "Evaluated using 150 automated test scenarios across five workflows to measure accuracy, task success, tool success, and response time.",
     demoLinks: [{ label: "YouTube Demo", href: "https://youtu.be/l5EpjDPgvjk" }],
+    sourceLinks: [{ label: "GitHub Repository", href: "https://github.com/wholelottarido/darsi_nurse" }],
     architecture:
       "Nurse/User -> Next.js Interface -> Backend API -> VoltAgent AI Agent -> Ollama Local LLM -> PostgreSQL -> Clinical Workflow Response",
+    snapshots: [
+      {
+        src: "/projects/darsi-nurse-triage.webp",
+        width: 976,
+        height: 610,
+        alt: "DARSI Nurse patient page with a SOAP clinical summary beside the triage chat.",
+        caption: "Triage chat beside the SOAP summary, from the demo video (dummy patient)."
+      },
+      {
+        src: "/projects/darsi-nurse-assistant.webp",
+        width: 1264,
+        height: 640,
+        alt: "DARSI Nurse assistant answering a question about general fever and cough care.",
+        caption: "Nurse assistant with general care guidance, from the demo video."
+      }
+    ],
     caseStudySections: [
       {
         title: "Project Overview",
@@ -302,6 +337,29 @@ export const projects: Project[] = [
     ],
     websiteLinks: [{ label: "Live Website", href: "https://beyondthecourt.cloud/" }],
     sourceLinks: [{ label: "GitHub Repository", href: "https://github.com/wholelottarido/novara-hipmi" }],
+    snapshots: [
+      {
+        src: "/projects/hipmi-home.webp",
+        width: 1440,
+        height: 900,
+        alt: "HIPMI Beyond the Court landing page with the event title over a blue padel court.",
+        caption: "Landing page."
+      },
+      {
+        src: "/projects/hipmi-register.webp",
+        width: 1440,
+        height: 900,
+        alt: "Registration page offering a team format and an individual format.",
+        caption: "Choosing a team or individual registration."
+      },
+      {
+        src: "/projects/hipmi-ticket.webp",
+        width: 1440,
+        height: 900,
+        alt: "Ticket lookup form asking for a registration number and email.",
+        caption: "Registration and ticket lookup."
+      }
+    ],
     caseStudySections: [
       {
         title: "Monorepo Structure",
@@ -383,6 +441,15 @@ export const projects: Project[] = [
     ],
     architecture:
       "Patient -> Consultation Chat -> Next.js API Routes -> AI Workflow -> PostgreSQL -> Staff Monitoring / Telegram Approval / Pharmacy Workflow",
+    snapshots: [
+      {
+        src: "/projects/sapadarsi-sapabidan.webp",
+        width: 1440,
+        height: 900,
+        alt: "Three mobile screens: a SapaDARSI midwife consultation, a SapaBidan consultation, and the staff view with a button to take over the chat.",
+        caption: "SapaDARSI consultation, SapaBidan consultation, and staff monitoring, from the demo videos."
+      }
+    ],
     caseStudySections: [
       {
         title: "Project Overview",
@@ -428,8 +495,32 @@ export const projects: Project[] = [
       "Real-time tracking",
       "Structured backend logic"
     ],
-    techStack: ["Next.js", "TypeScript", "Database", "REST API", "Tailwind CSS"],
+    techStack: ["React", "Vite", "Tailwind CSS", "Express.js", "MySQL", "REST API"],
     websiteLinks: [{ label: "Live Website", href: "https://www.abadijayafilm.com/" }],
+    sourceLinks: [{ label: "GitHub Repository", href: "https://github.com/00dho/abadijaya" }],
+    snapshots: [
+      {
+        src: "/projects/abadi-jaya-home.webp",
+        width: 1440,
+        height: 900,
+        alt: "Abadi Jaya Film landing page with a dark car photo and buttons for the warranty check and products.",
+        caption: "Landing page."
+      },
+      {
+        src: "/projects/abadi-jaya-warranty.webp",
+        width: 1440,
+        height: 900,
+        alt: "Warranty check form asking for a phone number.",
+        caption: "Warranty check by phone number."
+      },
+      {
+        src: "/projects/abadi-jaya-products.webp",
+        width: 1440,
+        height: 900,
+        alt: "Window film product cards with specifications and starting prices.",
+        caption: "Product range."
+      }
+    ],
     caseStudySections: [
       {
         title: "Overview",
@@ -440,6 +531,68 @@ export const projects: Project[] = [
         title: "Development Highlight",
         content:
           "The most important technical focus was a custom warranty validation engine paired with fast database querying for responsive tracking."
+      }
+    ]
+  },
+  {
+    title: "Rent-A-Top",
+    slug: "rent-a-top",
+    category: "web",
+    subtitle: "Laptop Rental Platform",
+    role: "Full-Stack Web Developer",
+    shortDescription:
+      "A laptop rental platform featuring modular components, state management, and an integrated booking workflow.",
+    fullDescription:
+      "Rent-A-Top lets customers browse available laptops, compare specifications and daily prices, and place a rental through a cart and checkout, while administrators manage the catalogue and incoming orders.",
+    features: [
+      "Laptop catalogue with search and price sorting",
+      "Laptop detail pages with specifications and daily rates",
+      "Registration and login",
+      "Cart, checkout, and rental history",
+      "Admin dashboard for laptops and rental orders",
+      "Role-based route protection"
+    ],
+    techStack: ["React", "Tailwind CSS", "Node.js", "Express.js", "MySQL", "JWT"],
+    websiteLinks: [{ label: "Live Website", href: "https://rental-laptop-nine.vercel.app/" }],
+    sourceLinks: [{ label: "GitHub Repository", href: "https://github.com/wholelottarido/Rental-Laptop" }],
+    snapshots: [
+      {
+        src: "/projects/rent-a-top-catalog.webp",
+        width: 1440,
+        height: 900,
+        alt: "Rent-A-Top catalogue with five laptops, a search field and price sorting.",
+        caption: "Catalogue with search and price sorting."
+      },
+      {
+        src: "/projects/rent-a-top-detail.webp",
+        width: 1440,
+        height: 900,
+        alt: "Laptop detail page for a Dell Latitude 7400 with specification, daily price and a rent button.",
+        caption: "Laptop detail page."
+      },
+      {
+        src: "/projects/rent-a-top-register.webp",
+        width: 1440,
+        height: 900,
+        alt: "Rent-A-Top account registration form.",
+        caption: "Account registration."
+      }
+    ],
+    caseStudySections: [
+      {
+        title: "Booking Workflow",
+        content:
+          "Customers add laptops to a cart and complete a checkout. Rental orders are written in a database transaction, and each customer can follow their orders in a rental history."
+      },
+      {
+        title: "Administration",
+        content:
+          "Administrators add, update, and change the status of laptops, and review and update rental orders from a protected dashboard."
+      },
+      {
+        title: "Application Structure",
+        content:
+          "A React client with reusable components and client-side routing talks to a separate Express REST API backed by MySQL."
       }
     ]
   },

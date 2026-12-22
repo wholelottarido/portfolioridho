@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -106,6 +107,37 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </dl>
 
         <Band />
+
+        {project.snapshots?.length ? (
+          <>
+            <section aria-labelledby="snapshots-title">
+              <h2 id="snapshots-title" className="section-heading section-title">
+                Snapshots
+              </h2>
+              <div className="grid gap-4 px-4 py-5 sm:grid-cols-2 sm:px-6">
+                {project.snapshots.map((shot, i, all) => {
+                  // The first one spans the grid; so does the second when it would sit alone in a half-empty row.
+                  const wide = i === 0 || all.length === 2;
+                  return (
+                    <figure key={shot.src} className={wide ? "sm:col-span-2" : undefined}>
+                      <Image
+                        src={shot.src}
+                        alt={shot.alt}
+                        width={shot.width}
+                        height={shot.height}
+                        priority={i === 0}
+                        sizes={wide ? "(min-width: 1024px) 976px, 92vw" : "(min-width: 1024px) 480px, (min-width: 640px) 46vw, 92vw"}
+                        className="h-auto w-full rounded-md border border-border bg-surface"
+                      />
+                      <figcaption className="meta mt-2">{shot.caption}</figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
+            </section>
+            <Band />
+          </>
+        ) : null}
 
         <div>
           {[

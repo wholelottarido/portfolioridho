@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { projectCategories, projects, type Project } from "@/lib/portfolio-data";
@@ -10,6 +11,7 @@ import { WordBadge } from "@/components/sections/GlassSurfaces";
 const categoryLabel = Object.fromEntries(projectCategories.map((c) => [c.value, c.label]));
 
 function ProjectRow({ project }: { project: Project }) {
+  const thumbnail = project.snapshots?.[0];
   return (
     <li
       data-category={project.category}
@@ -36,20 +38,37 @@ function ProjectRow({ project }: { project: Project }) {
           </p>
         </div>
         <p className="text-sm text-muted-foreground">{project.subtitle}</p>
-        <p className="mt-2 max-w-[70ch] text-[0.9375rem] leading-relaxed">{project.shortDescription}</p>
-        <p className="meta mt-2">
-          <span>Role: </span>
-          <span className="text-foreground">{project.role}</span>
-        </p>
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
-          <Pills items={project.techStack.slice(0, 5)} label={`${project.title} key technologies`} />
-          <span
-            aria-hidden="true"
-            className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors group-hover:text-foreground"
-          >
-            Explore
-            <ArrowRight size={14} strokeWidth={1.75} className="transition-transform duration-150 group-hover:translate-x-0.5" />
-          </span>
+        <div className={thumbnail ? "sm:grid sm:grid-cols-[1fr_14rem] sm:gap-x-6 lg:grid-cols-[1fr_17rem]" : undefined}>
+          {thumbnail ? (
+            // Decorative here: the row text describes the project; the case study repeats the image with full alt text.
+            <span className="mt-3 block aspect-[16/10] overflow-hidden rounded-md border border-border bg-surface sm:order-last">
+              <Image
+                src={thumbnail.src}
+                alt=""
+                width={thumbnail.width}
+                height={thumbnail.height}
+                sizes="(min-width: 1024px) 272px, (min-width: 640px) 224px, 80vw"
+                className="size-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+            </span>
+          ) : null}
+          <div className="flex min-w-0 flex-col">
+            <p className="mt-2 max-w-[70ch] text-[0.9375rem] leading-relaxed">{project.shortDescription}</p>
+            <p className="meta mt-2">
+              <span>Role: </span>
+              <span className="text-foreground">{project.role}</span>
+            </p>
+            <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-3">
+              <Pills items={project.techStack.slice(0, 5)} label={`${project.title} key technologies`} />
+              <span
+                aria-hidden="true"
+                className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors group-hover:text-foreground"
+              >
+                Explore
+                <ArrowRight size={14} strokeWidth={1.75} className="transition-transform duration-150 group-hover:translate-x-0.5" />
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </li>
